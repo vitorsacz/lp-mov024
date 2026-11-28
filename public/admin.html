@@ -1248,7 +1248,19 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
     return itens;
   }
 
-  function openCamForm(row) {
+  async function ensureCamConfig() {
+    if (camModelos.length && camTamanhos.length) return;
+    try {
+      const r = await fetch('/api/admin/camisetas-config');
+      if (!r.ok) return;
+      const c = await r.json();
+      camModelos  = c.modelos || [];
+      camTamanhos = c.tamanhos || [];
+    } catch {}
+  }
+
+  async function openCamForm(row) {
+    await ensureCamConfig();
     camEditingId = row ? row.id : null;
     camSelectedInscricaoId = row ? (row.inscricao_id || null) : null;
     $('cam-form-title').textContent = row ? 'Editar pedido' : 'Novo pedido';
