@@ -22,6 +22,8 @@ services:
     environment:
       DATABASE_URL: postgres://mov024:mov024@db:5432/mov024
       PORT: 3000
+      ADMIN_PASSWORD: dev_pass
+      ADMIN_SECRET: dev_secret_change_me
     ports:
       - "3024:3000"
     depends_on:

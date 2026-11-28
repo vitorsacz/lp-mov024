@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin · Movimento 024</title>
+<link rel="icon" href="assets/logo/tag-branco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0C0C;--bg-2:#141414;--bg-3:#1C1C1C;
+  --text:#F3EEE2;--muted:#9A968F;--line:rgba(255,255,255,.1);
+  --red:#ED321C;--red-2:#C9240F;
+  --display:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
+input{font:inherit;color:inherit}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+
+/* ── login ── */
+#login{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{width:100%;max-width:360px;background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:36px 32px}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.login-brand img{height:30px;width:auto}
+.login-brand span{font-family:var(--display);font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:17px;color:var(--muted)}
+.login-card h1{font-size:19px;font-weight:700;margin-bottom:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.field input{background:var(--bg-3);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--text);transition:border-color .2s;width:100%}
+.field input:focus{outline:none;border-color:var(--red)}
+#login-err{margin-top:10px;font-size:13px;color:var(--red);min-height:18px}
+.btn-primary{display:flex;align-items:center;justify-content:center;width:100%;margin-top:18px;background:var(--red);color:#fff;border-radius:999px;padding:14px;font-weight:600;font-size:15px;transition:background .2s,opacity .2s}
+.btn-primary:hover{background:var(--red-2)}
+.btn-primary:disabled{opacity:.6;pointer-events:none}
+
+/* ── app shell ── */
+#app{display:none;min-height:100svh}
+#app.visible{display:block}
+
+.top-bar{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 24px}
+.top-bar .brand{display:flex;align-items:center;gap:10px}
+.top-bar .brand img{height:26px;width:auto}
+.top-bar .brand-label{font-family:var(--display);font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.spacer{flex:1}
+.btn-logout{font-size:12px;font-weight:600;padding:7px 15px;border:1px solid var(--line);border-radius:999px;transition:background .2s,border-color .2s}
+.btn-logout:hover{background:var(--bg-3);border-color:rgba(255,255,255,.25)}
+
+main{max-width:1420px;margin:0 auto;padding:24px 24px 60px}
+
+/* ── stats ── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:22px}
+.stat-card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.stat-val{font-family:var(--display);font-weight:900;font-stretch:76%;font-size:38px;line-height:1}
+.stat-card.wide{grid-column:span 2}
+.top-list{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.top-row{display:flex;align-items:center;gap:8px}
+.top-rank{font-family:var(--display);font-weight:900;font-stretch:76%;font-size:14px;color:var(--red);min-width:22px}
+.top-name{font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-count{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* ── filter bar ── */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:14px 16px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r)}
+.filter-bar input{background:var(--bg-3);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text);transition:border-color .2s}
+.filter-bar input:focus{outline:none;border-color:var(--red)}
+.f-search{flex:1;min-width:160px}
+.f-sm{width:150px}
+.btn-search,.btn-export{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:8px 15px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn-search{background:var(--red);color:#fff}
+.btn-search:hover{background:var(--red-2)}
+.btn-export{border:1px solid var(--line)}
+.btn-export:hover{background:var(--bg-3);border-color:rgba(255,255,255,.25)}
+.pg-info-top{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* ── table ── */
+.table-wrap{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+thead th{padding:11px 13px;text-align:left;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--bg-2);border-bottom:1px solid var(--line)}
+tbody tr{border-bottom:1px solid var(--line);transition:background .12s;cursor:pointer}
+tbody tr:last-child{border-bottom:0}
+tbody tr:hover{background:var(--bg-2)}
+tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.td-areas{white-space:normal;max-width:220px}
+.td-data{color:var(--muted);font-size:12px}
+.wa-link{color:#25D366;font-weight:600}
+.wa-link:hover{text-decoration:underline}
+.empty-row td{text-align:center;color:var(--muted);padding:48px;cursor:default;white-space:normal}
+
+/* ── pagination ── */
+.pag-row{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.pg-btn{min-width:34px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;transition:background .15s,border-color .15s,color .15s;display:flex;align-items:center;justify-content:center}
+.pg-btn:hover:not(:disabled){background:var(--bg-3);border-color:rgba(255,255,255,.25)}
+.pg-btn:disabled{opacity:.35;pointer-events:none}
+.pg-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ── modal ── */
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+.modal-overlay.open{opacity:1;visibility:visible}
+.modal{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;max-width:540px;width:100%;max-height:82vh;overflow-y:auto;transform:translateY(14px);transition:transform .2s}
+.modal-overlay.open .modal{transform:none}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.modal-head h2{font-family:var(--display);font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:20px;line-height:1}
+.btn-close{font-size:18px;line-height:1;padding:4px 8px;color:var(--muted);border-radius:6px;transition:background .15s,color .15s}
+.btn-close:hover{color:var(--text);background:var(--bg-3)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail-item{display:flex;flex-direction:column;gap:3px}
+.detail-item.span-2{grid-column:span 2}
+.d-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.d-value{font-size:13.5px;word-break:break-word}
+
+/* ── responsive table → cards ── */
+@media(max-width:680px){
+  .table-wrap{border:0}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tbody tr{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:14px 15px;white-space:normal}
+  tbody td{padding:3px 0;max-width:none;overflow:visible}
+  tbody td::before{content:attr(data-label)": ";font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .td-areas{white-space:normal}
+  .stat-card.wide{grid-column:auto}
+  .f-sm{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ── login screen ── -->
+<div id="login">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="assets/logo/tag-branco.png" alt="Movimento 024">
+      <span>Admin</span>
+    </div>
+    <h1>Acesso restrito</h1>
+    <form id="login-form">
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </div>
+      <div id="login-err" role="alert"></div>
+      <button class="btn-primary" id="login-btn" type="submit">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<!-- ── app screen ── -->
+<div id="app">
+
+  <header class="top-bar">
+    <div class="brand">
+      <img src="assets/logo/tag-branco.png" alt="Movimento 024">
+      <span class="brand-label">Admin</span>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn-logout" id="btn-logout">Sair</button>
+  </header>
+
+  <main>
+
+    <!-- stats -->
+    <div class="stats" id="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total de inscritos</div>
+        <div class="stat-val" id="stat-total">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Inscritos hoje</div>
+        <div class="stat-val" id="stat-hoje">—</div>
+      </div>
+      <div class="stat-card wide">
+        <div class="stat-label">Top 5 igrejas</div>
+        <div class="top-list" id="stat-igrejas"></div>
+      </div>
+    </div>
+
+    <!-- filter bar -->
+    <form class="filter-bar" id="filter-form" autocomplete="off">
+      <input class="f-search" id="q" type="search" placeholder="Buscar nome, e-mail, telefone, igreja ou cidade…">
+      <input class="f-sm" id="f-igreja" type="text" placeholder="Igreja">
+      <input class="f-sm" id="f-vocacao" type="text" placeholder="Vocação">
+      <button class="btn-search" type="submit">Buscar</button>
+      <button class="btn-export" type="button" id="btn-export">↓ CSV</button>
+      <span class="pg-info-top" id="pg-info"></span>
+    </form>
+
+    <!-- table -->
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th><th>Idade</th><th>WhatsApp</th><th>Igreja</th>
+              <th>Cidade</th><th>Vocação</th><th>Áreas</th><th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- pagination -->
+    <div class="pag-row" id="pagination"></div>
+
+  </main>
+</div>
+
+<!-- ── detail modal ── -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <h2 id="modal-name"></h2>
+      <button class="btn-close" id="btn-close" aria-label="Fechar">✕</button>
+    </div>
+    <div class="detail-grid" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  let state = { q: '', igreja: '', vocacao: '', page: 1 };
+
+  const $  = (id) => document.getElementById(id);
+  const loginEl   = $('login');
+  const appEl     = $('app');
+  const loginForm = $('login-form');
+  const loginErr  = $('login-err');
+  const loginBtn  = $('login-btn');
+  const statTotal = $('stat-total');
+  const statHoje  = $('stat-hoje');
+  const statIgrejas = $('stat-igrejas');
+  const qInput    = $('q');
+  const igrejaInput = $('f-igreja');
+  const vocacaoInput= $('f-vocacao');
+  const tbody     = $('tbody');
+  const paginationEl = $('pagination');
+  const pgInfo    = $('pg-info');
+  const modalOverlay = $('modal-overlay');
+  const modalName = $('modal-name');
+  const modalBody = $('modal-body');
+
+  // ── login ──────────────────────────────────────────────────────────────────
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loginErr.textContent = '';
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Entrando…';
+    try {
+      const r = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: $('password').value }),
+      });
+      const json = await r.json();
+      if (!r.ok) {
+        loginErr.textContent = json.error || 'Erro ao entrar.';
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Entrar';
+        return;
+      }
+      showApp();
+      await loadData();
+    } catch {
+      loginErr.textContent = 'Erro de conexão.';
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Entrar';
+    }
+  });
+
+  // ── logout ─────────────────────────────────────────────────────────────────
+  $('btn-logout').addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    location.reload();
+  });
+
+  // ── filter ─────────────────────────────────────────────────────────────────
+  $('filter-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    state = { q: qInput.value.trim(), igreja: igrejaInput.value.trim(), vocacao: vocacaoInput.value.trim(), page: 1 };
+    loadData();
+  });
+
+  // ── export ─────────────────────────────────────────────────────────────────
+  $('btn-export').addEventListener('click', () => {
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.igreja) p.set('igreja', state.igreja);
+    if (state.vocacao) p.set('vocacao', state.vocacao);
+    location.href = '/api/admin/export.csv?' + p;
+  });
+
+  // ── modal ──────────────────────────────────────────────────────────────────
+  modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+  $('btn-close').addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // ── init ───────────────────────────────────────────────────────────────────
+  async function init() {
+    setLoadingRow();
+    try {
+      const r = await fetch('/api/admin/inscricoes');
+      if (r.status === 401) { showLogin(); return; }
+      const data = await r.json();
+      showApp();
+      render(data);
+    } catch {
+      showLogin();
+    }
+  }
+
+  async function loadData() {
+    setLoadingRow();
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.igreja) p.set('igreja', state.igreja);
+    if (state.vocacao) p.set('vocacao', state.vocacao);
+    p.set('page', state.page);
+    try {
+      const r = await fetch('/api/admin/inscricoes?' + p);
+      if (r.status === 401) { location.reload(); return; }
+      render(await r.json());
+    } catch {
+      emptyRow('Erro ao carregar. Recarregue a página.');
+    }
+  }
+
+  function render(data) {
+    if (data.stats) renderStats(data.stats);
+    renderTable(data.rows || []);
+    renderPagination(data.page, data.pages, data.total_filtered);
+  }
+
+  // ── stats ──────────────────────────────────────────────────────────────────
+  function renderStats(s) {
+    statTotal.textContent = s.total ?? '—';
+    statHoje.textContent  = s.hoje  ?? '—';
+    statIgrejas.innerHTML = '';
+    (s.top_igrejas || []).forEach((item, i) => {
+      const row = document.createElement('div');
+      row.className = 'top-row';
+
+      const rank = document.createElement('span');
+      rank.className = 'top-rank';
+      rank.textContent = `#${i + 1}`;
+
+      const name = document.createElement('span');
+      name.className = 'top-name';
+      name.textContent = item.igreja;
+
+      const count = document.createElement('span');
+      count.className = 'top-count';
+      count.textContent = item.count;
+
+      row.append(rank, name, count);
+      statIgrejas.appendChild(row);
+    });
+  }
+
+  // ── table ──────────────────────────────────────────────────────────────────
+  function renderTable(rows) {
+    tbody.innerHTML = '';
+    if (!rows.length) { emptyRow('Nenhuma inscrição encontrada.'); return; }
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      tr.addEventListener('click', () => showDetail(row));
+
+      const cols = [
+        { label: 'Nome',    text: row.nome },
+        { label: 'Idade',   text: row.idade ?? '—' },
+        { label: 'WhatsApp',text: null, isWa: true, telefone: row.telefone },
+        { label: 'Igreja',  text: row.igreja },
+        { label: 'Cidade',  text: row.cidade ?? '—' },
+        { label: 'Vocação', text: row.vocacao ?? '—' },
+        { label: 'Áreas',   text: Array.isArray(row.areas) ? row.areas.join(', ') : '', isAreas: true },
+        { label: 'Data',    text: row.created_at ? new Date(row.created_at).toLocaleDateString('pt-BR') : '—', isDate: true },
+      ];
+
+      for (const col of cols) {
+        const td = document.createElement('td');
+        td.dataset.label = col.label;
+        if (col.isDate)  td.className = 'td-data';
+        if (col.isAreas) td.className = 'td-areas';
+
+        if (col.isWa && col.telefone) {
+          const a = document.createElement('a');
+          a.className = 'wa-link';
+          a.href = `https://wa.me/55${col.telefone}`;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = formatPhone(col.telefone);
+          a.addEventListener('click', (e) => e.stopPropagation());
+          td.appendChild(a);
+        } else {
+          td.textContent = col.text ?? '—';
+        }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+  }
+
+  // ── pagination ─────────────────────────────────────────────────────────────
+  function renderPagination(page, pages, total) {
+    paginationEl.innerHTML = '';
+    pgInfo.textContent = total != null ? `${total} inscrit${total === 1 ? 'o' : 'os'}` : '';
+    if (!pages || pages <= 1) return;
+
+    const prev = mkPgBtn('←', page <= 1);
+    prev.addEventListener('click', () => { state.page--; loadData(); });
+    paginationEl.appendChild(prev);
+
+    const start = Math.max(1, page - 3);
+    const end   = Math.min(pages, start + 6);
+    for (let i = start; i <= end; i++) {
+      const btn = mkPgBtn(i, false, i === page);
+      const p = i;
+      btn.addEventListener('click', () => { state.page = p; loadData(); });
+      paginationEl.appendChild(btn);
+    }
+
+    const next = mkPgBtn('→', page >= pages);
+    next.addEventListener('click', () => { state.page++; loadData(); });
+    paginationEl.appendChild(next);
+  }
+
+  function mkPgBtn(label, disabled, active) {
+    const b = document.createElement('button');
+    b.className = 'pg-btn' + (active ? ' active' : '');
+    b.textContent = label;
+    b.disabled = !!disabled;
+    return b;
+  }
+
+  // ── detail modal ───────────────────────────────────────────────────────────
+  function showDetail(row) {
+    const dados = row.dados || {};
+    modalName.textContent = row.nome;
+    modalBody.innerHTML = '';
+
+    const fields = [
+      ['Nome',         dados.nome],
+      ['E-mail',       dados.email],
+      ['WhatsApp',     dados.whatsapp || (dados.telefone ? formatPhone(String(dados.telefone).replace(/\D/g,'')) : null)],
+      ['Igreja',       dados.igreja],
+      ['Idade',        dados.idade],
+      ['Cidade',       dados.cidade],
+      ['Vocação',      dados.vocacao],
+      ['Áreas',        Array.isArray(dados.areas) ? dados.areas.join(', ') : dados.areas, true],
+      ['Consentimento',dados.consentimento ? 'Sim' : 'Não'],
+      ['Origem',       dados.origem],
+      ['ID',           row.id],
+      ['Data',         row.created_at ? new Date(row.created_at).toLocaleString('pt-BR') : null],
+    ];
+
+    for (const [label, value, wide] of fields) {
+      if (value === null || value === undefined || value === '') continue;
+      const div = document.createElement('div');
+      div.className = 'detail-item' + (wide ? ' span-2' : '');
+      const lbl = document.createElement('span');
+      lbl.className = 'd-label';
+      lbl.textContent = label;
+      const val = document.createElement('span');
+      val.className = 'd-value';
+      val.textContent = String(value);
+      div.append(lbl, val);
+      modalBody.appendChild(div);
+    }
+
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('btn-close').focus();
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── helpers ────────────────────────────────────────────────────────────────
+  function showLogin() {
+    loginEl.style.display  = 'flex';
+    appEl.classList.remove('visible');
+  }
+
+  function showApp() {
+    loginEl.style.display = 'none';
+    appEl.classList.add('visible');
+  }
+
+  function setLoadingRow() {
+    tbody.innerHTML = '';
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 8;
+    td.className = 'empty-row';
+    td.textContent = 'Carregando…';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+
+  function emptyRow(msg) {
+    tbody.innerHTML = '';
+    const tr = document.createElement('tr');
+    tr.className = 'empty-row';
+    const td = document.createElement('td');
+    td.colSpan = 8;
+    td.textContent = msg;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+
+  function formatPhone(d) {
+    const s = String(d || '').replace(/\D/g, '');
+    if (s.length === 11) return `(${s.slice(0,2)}) ${s.slice(2,7)}-${s.slice(7)}`;
+    if (s.length === 10) return `(${s.slice(0,2)}) ${s.slice(2,6)}-${s.slice(6)}`;
+    return s;
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

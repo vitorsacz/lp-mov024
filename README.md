@@ -17,6 +17,16 @@ Landing page + formulário de inscrição do Movimento 024 (Igreja Metodista Liv
 | `consentimento` | ✓ | bool — autoriza contato via WhatsApp |
 | `origem` | — | preenchido automaticamente via `?src=` ou `?utm_source=` |
 
+## Variáveis de ambiente
+
+| Variável | Obrigatória em produção | Descrição |
+|---|---|---|
+| `DATABASE_URL` | ✓ | Connection string Postgres |
+| `ADMIN_PASSWORD` | ✓ | Senha da área de admin (`/admin`) |
+| `ADMIN_SECRET` | ✓ | Segredo HMAC para assinar o cookie de sessão — string aleatória longa |
+| `PORT` | — | Porta HTTP (padrão: 3000) |
+| `NODE_ENV` | — | `production` ativa o flag `Secure` no cookie |
+
 ## Rodar local (Docker)
 
 ```bash
@@ -25,6 +35,8 @@ docker compose up -d --build
 
 - App: http://localhost:3024
 - Postgres: `localhost:5432` (usuário/senha/banco: `mov024`)
+
+Admin: http://localhost:3024/admin (senha: `dev_pass`)
 
 Ver inscrições:
 
