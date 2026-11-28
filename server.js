@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pool = new pg.Pool({
+  max: process.env.VERCEL ? 3 : 10,
   connectionString: process.env.DATABASE_URL || 'postgres://mov024:mov024@localhost:5432/mov024',
 });
 
@@ -59,5 +60,9 @@ app.get('/api/health', async (_req, res) => {
   catch { res.status(503).json({ ok: false }); }
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`LP Movimento 024 em http://localhost:${port}`));
+export default app;
+
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`LP Movimento 024 em http://localhost:${port}`));
+}
