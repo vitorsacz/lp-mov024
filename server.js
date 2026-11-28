@@ -19,6 +19,7 @@ const clean = (v) => (typeof v === 'string' ? v.trim() : v) || null;
 
 app.post('/api/inscricoes', async (req, res) => {
   const b = req.body || {};
+  res.on('finish', () => console.log(`[inscricao] status=${res.statusCode} origem=${b.origem || '-'}`));
   const nome = clean(b.nome);
   const email = clean(b.email)?.toLowerCase();
   const telefone = clean(b.telefone)?.replace(/\D/g, '');
