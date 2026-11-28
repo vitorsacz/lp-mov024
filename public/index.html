@@ -1,185 +1,260 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inscrição Movimento 024</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/*
-VOICE: jovem, direto, energia de culto/evento — mas formulário calmo e fácil
-IDEA: um ingresso/pulseira de evento: faixa preta com o "024" gigante, formulário como o canhoto
-PICTURE: o próprio formulário, numa coluna, sob um topo preto com o 024 em vermelho
-COLOUR and TYPE: preto #0b0b0b dominante, branco, vermelho #e10600 como acento; Anton nos títulos + Inter
-LAYOUT: topo preto full-width, cartão branco em uma coluna (max 560px), botão vermelho largo
-*/
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#0b0b0b);--card:light-dark(#ffffff,#151515);--ink:light-dark(#0b0b0b,#f5f5f5);--mute:light-dark(#5b5b5b,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--red:#e10600;--red2:#b30500}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.hero{background:#0b0b0b;color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 96px;position:relative;overflow:hidden}
-.hero .big{position:absolute;right:-2vw;bottom:-40px;font:clamp(160px,30vw,320px)/0.8 Anton,Impact,sans-serif;color:var(--red);opacity:.9;letter-spacing:-2px;pointer-events:none}
-.hero .wrap{max-width:560px;margin:0 auto;position:relative}
-.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px}
-h1{font:clamp(36px,7vw,52px)/1.05 Anton,Impact,sans-serif;margin:14px 0 10px;text-wrap:balance;letter-spacing:.5px}
-.hero p{margin:0;color:#cfcfcf;max-width:42ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#fff}
-.meta b{color:var(--red)}
-main{max-width:560px;margin:-64px auto 40px;padding:0 16px;position:relative}
-.card{background:var(--card);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 40px rgba(0,0,0,.18);border-top:6px solid var(--red)}
-h2{font:22px/1.2 Anton,Impact,sans-serif;letter-spacing:.4px;margin:0 0 4px}
-.sub{color:var(--mute);font-size:14px;margin:0 0 20px}
-.sec{font-weight:700;font-size:13px;color:var(--red);margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
-.sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
-.f{margin-bottom:16px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-label .req{color:var(--red)}
-input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;outline:none;transition:border-color .15s}
-textarea{min-height:84px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,6,0,.18)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.hint{font-size:13px;color:var(--mute);margin-top:4px}
-.err{font-size:13px;color:var(--red);margin-top:4px;display:none}
-.f.bad input,.f.bad select{border-color:var(--red)}
-.f.bad .err{display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-.chips input{width:auto;min-height:0;accent-color:var(--red)}
-.chips label:has(input:checked){border-color:var(--red);background:rgba(225,6,0,.08)}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
-.check input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--red);flex:none}
-button{width:100%;margin-top:8px;background:var(--red);color:#fff;border:0;border-radius:10px;font:700 17px Inter,sans-serif;min-height:54px;cursor:pointer;transition:background .15s,transform .1s}
-button:hover{background:var(--red2)}button:active{transform:scale(.99)}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.ok{display:none;text-align:center;padding:20px 0}
-.ok .n{font:64px/1 Anton,Impact,sans-serif;color:var(--red)}
-.ok h2{font-size:28px;margin:10px 0}
-.ok pre{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;overflow-x:auto}
-.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.ghost:hover{background:var(--bg)}
-.note{font-size:13px;color:var(--mute);text-align:center;margin:16px 0 0}
-footer{text-align:center;font-size:13px;color:var(--mute);padding:0 16px 32px}
-@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Movimento 024 — Isso também é Movimento.</title>
+<meta name="description" content="Uma rede de jovens e líderes da Igreja Metodista Livre que existe para despertar vocações. Venha servir com a gente.">
+<meta name="theme-color" content="#0C0C0C">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Movimento 024 — Isso também é Movimento.">
+<meta property="og:description" content="Uma rede de jovens e líderes da Igreja Metodista Livre que existe para despertar vocações. Venha servir com a gente.">
+<meta property="og:image" content="assets/video/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo/tag-branco.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/video/hero-poster.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+
+<a class="skip" href="#quero-servir">Pular para o formulário</a>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Principal">
+  <a class="brand" href="#topo" aria-label="Movimento 024 — início"><img src="assets/logo/tag-branco.png" alt="Movimento 024"></a>
+  <ul>
+    <li><a href="#quem-somos">Quem somos</a></li>
+    <li><a href="#como-acontece">Como acontece</a></li>
+    <li><a href="#momentos">Momentos</a></li>
+  </ul>
+  <a class="btn btn-red btn-sm" href="#quero-servir">Quero servir</a>
+</nav>
+
+<main id="topo">
+
+<!-- 01 · HERO -->
 <header class="hero">
-  <div class="big" aria-hidden="true">024</div>
-  <div class="wrap">
-    <span class="tag">Movimento 024</span>
-    <h1>Inscrição para o evento</h1>
-    <p>Preencha seus dados para garantir sua vaga. Leva menos de 1 minuto.</p>
-    <div class="meta"><span><b>Data</b> a definir</span><span><b>Local</b> a definir</span></div>
+  <div class="hero-media">
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg" aria-hidden="true">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
   </div>
-</header>
-
-<main>
-  <div class="card">
-    <form id="form" novalidate>
-      <h2>Seus dados</h2>
-      <p class="sub">Campos com <span style="color:var(--red)">*</span> são obrigatórios.</p>
-
-      <div class="sec">Quem é você</div>
-      <div class="f"><label for="nome">Nome completo <span class="req">*</span></label>
-        <input id="nome" name="nome" autocomplete="name" placeholder="Ex.: Ana Souza" required>
-        <div class="err">Informe seu nome completo.</div></div>
-      <div class="row">
-        <div class="f"><label for="email">E-mail <span class="req">*</span></label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
-          <div class="err">E-mail inválido.</div></div>
-        <div class="f"><label for="tel">WhatsApp <span class="req">*</span></label>
-          <input id="tel" name="telefone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" required>
-          <div class="err">Telefone inválido.</div></div>
+  <div class="stickers" aria-hidden="true">
+    <img class="sticker s1" src="assets/ilu/raio.png" alt="">
+    <img class="sticker s2" src="assets/ilu/coracao.png" alt="">
+    <img class="sticker s3" src="assets/ilu/maos.png" alt="">
+    <img class="sticker s4" src="assets/ilu/mesa.png" alt="">
+    <img class="sticker s5 round" src="assets/logo/onmission-branco.png" alt="">
+  </div>
+  <div class="wrap hero-inner">
+    <!-- EVENTO: selo removível -->
+    <p class="selo evento"><span aria-hidden="true">✚</span> Presentes no Aniversário da IMEL</p>
+    <p class="kicker kicker-light">Movimento 024 · desde abril de 2018</p>
+    <h1 class="h-xxl">Isso também<br>é <span class="nw">Movimento<span class="dot">.</span></span></h1>
+    <div class="sub">
+      <p>Uma rede de jovens e líderes da Igreja Metodista Livre que existe para despertar vocações e alinhá-las com o Reino de Deus.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#quero-servir">Quero servir <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://chat.whatsapp.com/HFRFysecb6K9mWWTFN8skA?mode=gi_t" target="_blank" rel="noopener" data-track="whatsapp-hero">Entrar no canal</a>
       </div>
-      <div class="row">
-        <div class="f"><label for="nasc">Data de nascimento</label>
-          <input id="nasc" name="nascimento" type="date"></div>
-        <div class="f"><label for="cidade">Cidade / UF</label>
-          <input id="cidade" name="cidade" placeholder="Mairiporã / SP"></div>
-      </div>
-
-      <div class="sec">Sua igreja</div>
-      <div class="f"><label>Você é da Igreja Metodista Livre? <span class="req">*</span></label>
-        <div class="chips" id="membro">
-          <label><input type="radio" name="metodista" value="sim" checked> Sim</label>
-          <label><input type="radio" name="metodista" value="nao"> Não, sou de outra igreja</label>
-          <label><input type="radio" name="metodista" value="sem"> Não frequento igreja</label>
-        </div></div>
-      <div class="f" id="f-local"><label for="igreja">Qual igreja local? <span class="req">*</span></label>
-        <select id="igreja" name="igreja">
-          <option value="">Selecione…</option>
-          <option>IMEL Mairiporã</option>
-          <option>IML São Paulo (exemplo)</option>
-          <option>IML Nordeste (exemplo)</option>
-          <option value="outra">Outra Metodista Livre</option>
-        </select>
-        <div class="err">Selecione sua igreja.</div></div>
-      <div class="f" id="f-outra" hidden><label for="outra">Nome da igreja</label>
-        <input id="outra" name="igreja_outra" placeholder="Nome e cidade da igreja"></div>
-      <div class="f"><label for="lider">Pastor(a) ou líder responsável</label>
-        <input id="lider" name="lider" placeholder="Opcional"></div>
-
-      <div class="sec">Participação</div>
-      <div class="f"><label>Como você vai participar?</label>
-        <div class="chips">
-          <label><input type="radio" name="tipo" value="participante" checked> Participante</label>
-          <label><input type="radio" name="tipo" value="voluntario"> Quero servir como voluntário</label>
-        </div></div>
-      <div class="f"><label for="origem">Como ficou sabendo?</label>
-        <select id="origem" name="origem">
-          <option value="">Selecione…</option>
-          <option>Instagram</option><option>YouTube</option><option>Na minha igreja</option><option>Amigo(a)</option><option>Outro</option>
-        </select></div>
-      <div class="f"><label for="obs">Observações</label>
-        <textarea id="obs" name="observacoes" placeholder="Restrição alimentar, acessibilidade, dúvidas…"></textarea></div>
-
-      <div class="f" id="f-lgpd"><label class="check"><input type="checkbox" id="lgpd" name="consentimento">
-        <span>Autorizo o Movimento 024 a usar meus dados para comunicação sobre este evento, conforme a LGPD. <span class="req">*</span></span></label>
-        <div class="err">É preciso aceitar para continuar.</div></div>
-
-      <button type="submit">Confirmar inscrição</button>
-      <p class="err" id="srv" style="text-align:center"></p>
-    </form>
-
-    <div class="ok" id="ok">
-      <div class="n">024</div>
-      <h2>Inscrição confirmada!</h2>
-      <p class="sub">Vamos te chamar no WhatsApp com os detalhes. Guarde seu número:</p>
-      <pre id="json"></pre>
-      <button class="ghost" id="again" type="button">Fazer outra inscrição</button>
     </div>
   </div>
-</main>
-<footer>Movimento 024 · Igreja Metodista Livre · Desenvolvido por vitorsantos.dev.br</footer>
+  <!-- Telão: aparece só com ?telao=1 na URL -->
+  <aside class="qr-card" aria-hidden="true" hidden>
+    <div class="qr" id="qr"></div>
+    <p><b>Aponte a câmera</b>e venha servir com a gente</p>
+  </aside>
+</header>
 
-<script>
-{
-const $=id=>document.getElementById(id);
-const form=$('form'),tel=$('tel'),igreja=$('igreja');
-tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'').slice(0,11);
-  tel.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d;});
-const sync=()=>{const m=form.metodista.value;$('f-local').hidden=m!=='sim';$('f-outra').hidden=!(m==='nao'||igreja.value==='outra');};
-form.addEventListener('change',sync);sync();
-const bad=(el,c)=>el.closest('.f').classList.toggle('bad',c);
-form.addEventListener('submit',e=>{e.preventDefault();
-  const n=$('nome').value.trim(),em=$('email').value.trim(),t=tel.value.replace(/\D/g,'');
-  const chk=[[$('nome'),n.split(/\s+/).length<2],[$('email'),!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)],[tel,t.length<10],
-    [igreja,form.metodista.value==='sim'&&!igreja.value],[$('lgpd'),!$('lgpd').checked]];
-  chk.forEach(([el,c])=>bad(el,c));
-  const first=chk.find(x=>x[1]);if(first){first[0].focus();return;}
-  const data=Object.fromEntries(new FormData(form));data.telefone=t;data.consentimento=true;data.created_at=new Date().toISOString();
-  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
-  fetch('/api/inscricoes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-   .then(r=>r.json().then(j=>({r,j}))).then(({r,j})=>{
-     if(!r.ok||!j.ok)throw new Error(j.error||'Erro ao enviar.');
-     $('json').textContent='Inscrição nº '+j.id;form.style.display='none';$('ok').style.display='block';
-     window.scrollTo({top:0,behavior:'smooth'});})
-   .catch(err=>{$('srv').textContent=err.message;$('srv').style.display='block';})
-   .finally(()=>{btn.disabled=false;btn.textContent='Confirmar inscrição';});});
-$('again').addEventListener('click',()=>{form.reset();sync();form.style.display='';$('ok').style.display='none';});
-}
-</script>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Fale</span><span>Siga</span><span>Atos 4:20</span><span>Oração</span><span>Intimidade</span><span>Família</span><span>Ousadia</span>
+    <span>Fale</span><span>Siga</span><span>Atos 4:20</span><span>Oração</span><span>Intimidade</span><span>Família</span><span>Ousadia</span>
+  </div>
+</div>
+
+<!-- 02 · MANIFESTO -->
+<section class="manifesto" aria-label="Manifesto">
+  <div class="sticky">
+    <div class="wrap">
+      <p class="kicker">Manifesto</p>
+      <p class="big" id="manifesto">Começou ao redor de uma mesa. Virou vigília, louvorzão, missão, conferência. Mas nunca foi só sobre eventos. *É vida à mesa.* Casa aberta, pão partido, vida comum. É discipular e ser discipulado. *É caminhar junto.* Hoje está num pastor que foi chamado, num jovem que discipula, numa família que serve, numa igreja pequena que não para. Não podemos deixar de falar do que temos visto e ouvido. *Isso também é Movimento.*</p>
+      <div class="sig"><img src="assets/logo/cruz.png" alt=""><span>Nova roupagem, mesma essência.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · QUEM SOMOS -->
+<section class="sec paper" id="quem-somos">
+  <div class="wrap about">
+    <div class="stack" role="button" tabindex="0" aria-label="Vídeos do Movimento — toque para ver o próximo">
+      <figure class="card"><video muted loop playsinline preload="none" poster="assets/video/loop-sertao.jpg" src="assets/video/loop-sertao.mp4"></video><figcaption>Missão Nordeste</figcaption></figure>
+      <figure class="card"><video muted loop playsinline preload="none" poster="assets/video/loop-louvor.jpg" src="assets/video/loop-louvor.mp4"></video><figcaption>Louvor 024</figcaption></figure>
+      <figure class="card"><video muted loop playsinline preload="none" poster="assets/video/loop-adoracao.jpg" src="assets/video/loop-adoracao.mp4"></video><figcaption>Adoração</figcaption></figure>
+      <figure class="card"><video muted loop playsinline preload="none" poster="assets/video/loop-coracao.jpg" src="assets/video/loop-coracao.mp4"></video><figcaption>Um Coração Aquecido</figcaption></figure>
+    </div>
+    <div class="txt">
+      <p class="kicker">Quem somos</p>
+      <h2 class="h-lg reveal">Nascemos ao redor de uma mesa. Seguimos em movimento.</h2>
+      <p class="lead reveal">Desde abril de 2018, jovens e líderes metodistas livres de diferentes concílios oram juntos, servem juntos e levam a mensagem adiante: vigílias, louvorzões, conferências, missões e ação social pelo Brasil.</p>
+      <blockquote class="verse reveal">
+        <p>"Pois não podemos deixar de falar do que temos visto e ouvido."</p>
+        <cite>Atos 4:20</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · COMO ACONTECE -->
+<section class="sec frentes" id="como-acontece">
+  <div class="wrap">
+    <p class="kicker">Quatro frentes, uma cultura</p>
+    <h2 class="h-lg reveal">Como o Movimento acontece.</h2>
+    <ul class="blist">
+      <li style="--c:var(--cultura)"><span class="n">[ i ]</span><h3>Cultura</h3><p>Vida de oração, intimidade, família e ousadia — vividas no dia a dia, não só nos eventos.</p></li>
+      <li style="--c:var(--comunidade)"><span class="n">[ ii ]</span><h3>Comunidade</h3><p>Conectar pessoas e gerar pertencimento num mundo fragmentado.</p></li>
+      <li style="--c:var(--capacitacao)"><span class="n">[ iii ]</span><h3>Capacitação</h3><p>Formar líderes e entregar ferramentas às igrejas locais.</p></li>
+      <li style="--c:var(--acao)"><span class="n">[ iv ]</span><h3>Ação</h3><p>Eventos, evangelismo e missões. Poucos, com excelência.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 05 · MOMENTOS -->
+<section class="sec momentos" id="momentos">
+  <div class="wrap head">
+    <div>
+      <p class="kicker">2018 — 2026</p>
+      <h2 class="h-lg reveal">Momentos que nos formaram.</h2>
+    </div>
+    <div class="hnav" aria-hidden="true">
+      <button class="hbtn" data-dir="-1" tabindex="-1" aria-label="Anterior">←</button>
+      <button class="hbtn" data-dir="1" tabindex="-1" aria-label="Próximo">→</button>
+    </div>
+  </div>
+  <ol class="htrack" tabindex="0" aria-label="Momentos do Movimento — role para o lado">
+    <li class="hcard"><img loading="lazy" src="assets/img/mis-aracaju.jpg" alt="Grupo da Missão Nordeste em Aracaju"><span class="yr">2020</span><div class="body"><p class="meta">Aracaju · Monte Santo · Petrolina</p><h3>Missão Nordeste</h3></div></li>
+    <li class="hcard"><img loading="lazy" src="assets/img/pet-grupo.jpg" alt="Grupo do Movimento em ação em Petrolina"><span class="yr">2020</span><div class="body"><p class="meta">Petrolina · PE</p><h3>Ação nas ruas e no abrigo</h3></div></li>
+    <li class="hcard"><img loading="lazy" src="assets/img/cne-palco.jpg" alt="Palco da Conferência Nordeste"><span class="yr">2021</span><div class="body"><p class="meta">Concílio Nordeste</p><h3>Conferência Nordeste</h3></div></li>
+    <li class="hcard"><img loading="lazy" src="assets/img/mai-adoracao.jpg" alt="Jovens em adoração num louvorzão"><span class="yr">2021</span><div class="body"><p class="meta">3 concílios</p><h3>Louvorzões conciliares</h3></div></li>
+    <li class="hcard"><img loading="lazy" src="assets/img/mai-violao.jpg" alt="Louvor com violão na IMEL Mairiporã"><span class="yr">2021</span><div class="body"><p class="meta">IMEL Mairiporã · SP</p><h3>Louvorzão Mairiporã</h3></div></li>
+    <li class="hcard"><img loading="lazy" src="assets/img/encontrao-grupo.jpg" alt="Participantes do Encontrão 024 em Petrolina"><span class="yr">2026</span><div class="body"><p class="meta">Petrolina · PE</p><h3>Encontrão 024 · Ao redor da mesa</h3></div></li>
+    <li class="hcard end"><span class="yr">E agora?</span><div class="body"><h3>O próximo capítulo tem o seu nome.</h3><a class="btn btn-dark" href="#quero-servir">Quero servir <span class="arr" aria-hidden="true">→</span></a></div></li>
+  </ol>
+</section>
+
+<!-- 06 · METODISTAS LIVRES -->
+<section class="sec imel-band">
+  <div class="wrap">
+    <div>
+      <p class="kicker kicker-light">Nossas raízes</p>
+      <h2 class="h-lg reveal">Somos Metodistas Livres.</h2>
+    </div>
+    <div class="imel-txt">
+      <p class="reveal">Existimos para somar ao que Deus já faz em cada concílio e em cada igreja local.</p>
+      <!-- EVENTO: frase removível -->
+      <p class="niver evento reveal">Feliz aniversário, IMEL. Celebramos com vocês a história que também nos formou.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · FAÇA PARTE -->
+<section class="final" id="quero-servir">
+  <div class="orbits" aria-hidden="true">
+    <img class="orbit o1" loading="lazy" src="assets/img/cne-publico.jpg" alt="">
+    <img class="orbit o2" loading="lazy" src="assets/img/mai-sorriso.jpg" alt="">
+    <img class="orbit o3" loading="lazy" src="assets/img/mis-futebol.jpg" alt="">
+    <img class="orbit o4" loading="lazy" src="assets/img/vocare-adoracao.jpg" alt="">
+    <img class="orbit o5" loading="lazy" src="assets/img/encontrao-mesa.jpg" alt="">
+    <img class="orbit o6" loading="lazy" src="assets/img/ne-baloes.jpg" alt="">
+  </div>
+  <div class="wrap final-inner">
+    <div class="final-head">
+      <p class="kicker">Faça parte</p>
+      <h2>Sua <u>vocação</u> também é Movimento.</h2>
+      <p class="final-lead">Tem lugar pra você servir — no louvor, na mídia, nas missões, na sua igreja local. Deixe seus dados que a gente te chama.</p>
+    </div>
+
+    <form class="form" id="form" novalidate
+          data-whatsapp="https://chat.whatsapp.com/HFRFysecb6K9mWWTFN8skA?mode=gi_t">
+      <div class="grid">
+        <label class="f f-2"><span>Nome</span><input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
+        <label class="f"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" required></label>
+        <label class="f"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required></label>
+        <label class="f"><span>Idade</span><input name="idade" type="number" inputmode="numeric" min="10" max="99" placeholder="Ex.: 22" required></label>
+        <label class="f"><span>Igreja</span><input name="igreja" placeholder="Ex.: IMEL Areia Branca" required></label>
+        <label class="f"><span>Cidade / UF</span><input name="cidade" autocomplete="address-level2" placeholder="Ex.: Petrolina · PE" required></label>
+        <label class="f f-2"><span>Profissão / vocação</span><input name="vocacao" placeholder="O que você faz ou sabe fazer? Ex.: estudante, enfermeira, designer" required></label>
+      </div>
+
+      <fieldset class="areas">
+        <legend>Onde você quer servir? <small>Pode marcar mais de uma</small></legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="areas" value="Louvor"><span>Louvor</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Mídia e comunicação"><span>Mídia e comunicação</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Evangelismo"><span>Evangelismo</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Missões"><span>Missões</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Intercessão"><span>Intercessão</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Ação social"><span>Ação social</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Ensino"><span>Ensino</span></label>
+          <label class="chip"><input type="checkbox" name="areas" value="Outra"><span>Outra</span></label>
+        </div>
+      </fieldset>
+
+      <label class="consent"><input type="checkbox" name="consentimento" value="Sim" required><span>Autorizo o Movimento 024 a entrar em contato comigo pelo WhatsApp.</span></label>
+
+      <!-- anti-spam: campo invisível -->
+      <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="origem">
+
+      <p class="form-error" role="alert" hidden></p>
+      <button class="btn btn-red btn-lg" type="submit">Quero servir <span class="arr" aria-hidden="true">→</span></button>
+    </form>
+
+    <div class="success" id="success" hidden tabindex="-1">
+      <p class="ok-mark" aria-hidden="true">✚</p>
+      <h3>Recebemos! 🙌</h3>
+      <p>Agora entra no canal pra acompanhar tudo de perto.</p>
+      <a class="btn btn-red btn-lg" href="https://chat.whatsapp.com/HFRFysecb6K9mWWTFN8skA?mode=gi_t" target="_blank" rel="noopener" data-track="whatsapp-sucesso">Entrar no canal do WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="alt">
+      <p>Só quer acompanhar?</p>
+      <div class="ctas">
+        <a class="btn btn-line" href="https://chat.whatsapp.com/HFRFysecb6K9mWWTFN8skA?mode=gi_t" target="_blank" rel="noopener" data-track="whatsapp-alt">Entrar no canal do WhatsApp</a>
+        <a class="btn btn-dark" href="https://www.instagram.com/movimento024/" target="_blank" rel="noopener" data-track="instagram">@movimento024</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <blockquote><p>"Pois não podemos deixar de falar do que temos visto e ouvido."</p><cite>Atos 4:20</cite></blockquote>
+    <div>
+      <h2 class="foot-h">Canais</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/movimento024/" target="_blank" rel="noopener">Instagram @movimento024</a></li>
+        <li><a href="https://chat.whatsapp.com/HFRFysecb6K9mWWTFN8skA?mode=gi_t" target="_blank" rel="noopener">Canal do WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Movimento 024</h2>
+      <ul>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#como-acontece">Como acontece</a></li>
+        <li><a href="#quero-servir">Quero servir</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-logo"><img loading="lazy" src="assets/logo/movimento-branco.png" alt="Movimento 024"></div>
+  <div class="wrap foot-bottom"><span>Movimento 024 · Igreja Metodista Livre</span><span>Veja. Ouça. Fale. Siga.</span></div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -21,11 +21,22 @@ app.post('/api/inscricoes', async (req, res) => {
   const email = clean(b.email)?.toLowerCase();
   const telefone = clean(b.telefone)?.replace(/\D/g, '');
   const igreja = clean(b.igreja);
+  const idade = clean(b.idade);
+  const cidade = clean(b.cidade);
+  const vocacao = clean(b.vocacao);
+
   if (!nome || !email || !telefone) {
     return res.status(400).json({ ok: false, error: 'Nome, e-mail e telefone são obrigatórios.' });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ ok: false, error: 'E-mail inválido.' });
+  }
+  if (!igreja || !idade || !cidade || !vocacao) {
+    return res.status(400).json({ ok: false, error: 'Igreja, idade, cidade e vocação são obrigatórios.' });
+  }
+  const idadeNum = Number(idade);
+  if (Number.isNaN(idadeNum) || idadeNum < 10 || idadeNum > 99) {
+    return res.status(400).json({ ok: false, error: 'Idade inválida.' });
   }
   try {
     const { rows } = await pool.query(

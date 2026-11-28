@@ -2,6 +2,21 @@
 
 Landing page + formulário de inscrição do Movimento 024 (Igreja Metodista Livre), salvando em Postgres.
 
+## Campos do formulário
+
+| Campo | Obrigatório | Observação |
+|---|---|---|
+| `nome` | ✓ | |
+| `email` | ✓ | único no banco |
+| `telefone` | ✓ | exibido como "WhatsApp" na UI |
+| `igreja` | ✓ | |
+| `idade` | ✓ | 10–99 |
+| `cidade` | ✓ | |
+| `vocacao` | ✓ | |
+| `areas` | ✓ | array de checkboxes (mínimo 1) |
+| `consentimento` | ✓ | bool — autoriza contato via WhatsApp |
+| `origem` | — | preenchido automaticamente via `?src=` ou `?utm_source=` |
+
 ## Rodar local (Docker)
 
 ```bash
