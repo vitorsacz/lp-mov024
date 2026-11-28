@@ -27,6 +27,8 @@ Landing page + formulário de inscrição do Movimento 024 (Igreja Metodista Liv
 | `PORT` | — | Porta HTTP (padrão: 3000) |
 | `NODE_ENV` | — | `production` ativa o flag `Secure` no cookie |
 
+Não há novas variáveis de ambiente para o módulo de camisetas — tudo é configurado em código (`server.js`: `CAMISETAS` e `TAMANHOS`).
+
 ## Rodar local (Docker)
 
 ```bash
@@ -42,6 +44,12 @@ Ver inscrições:
 
 ```bash
 docker compose exec db psql -U mov024 -c "select id, nome, email, telefone, igreja, created_at from inscricoes order by id desc;"
+```
+
+Ver pedidos de camisetas:
+
+```bash
+docker compose exec db psql -U mov024 -c "select p.id, p.nome, p.status, p.total_centavos, p.created_at from pedidos p order by p.id desc;"
 ```
 
 ## Rodar sem Docker no app

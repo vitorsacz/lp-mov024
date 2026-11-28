@@ -13,6 +13,7 @@
   --bg:#0C0C0C;--bg-2:#141414;--bg-3:#1C1C1C;
   --text:#F3EEE2;--muted:#9A968F;--line:rgba(255,255,255,.1);
   --red:#ED321C;--red-2:#C9240F;
+  --green:#22C55E;--yellow:#EAB308;--blue:#3B82F6;--gray:#6B7280;
   --display:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
   --r:14px;
 }
@@ -21,7 +22,7 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
-input{font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
 ::selection{background:var(--red);color:#fff}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
 
@@ -34,8 +35,10 @@ input{font:inherit;color:inherit}
 .login-card h1{font-size:19px;font-weight:700;margin-bottom:20px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.field input{background:var(--bg-3);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--text);transition:border-color .2s;width:100%}
-.field input:focus{outline:none;border-color:var(--red)}
+.field input,.field select,.field textarea{background:var(--bg-3);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--text);transition:border-color .2s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A968F' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.field textarea{resize:vertical;min-height:70px}
 #login-err{margin-top:10px;font-size:13px;color:var(--red);min-height:18px}
 .btn-primary{display:flex;align-items:center;justify-content:center;width:100%;margin-top:18px;background:var(--red);color:#fff;border-radius:999px;padding:14px;font-weight:600;font-size:15px;transition:background .2s,opacity .2s}
 .btn-primary:hover{background:var(--red-2)}
@@ -44,7 +47,6 @@ input{font:inherit;color:inherit}
 /* ── app shell ── */
 #app{display:none;min-height:100svh}
 #app.visible{display:block}
-
 .top-bar{position:sticky;top:0;z-index:50;background:rgba(12,12,12,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 24px}
 .top-bar .brand{display:flex;align-items:center;gap:10px}
 .top-bar .brand img{height:26px;width:auto}
@@ -53,13 +55,22 @@ input{font:inherit;color:inherit}
 .btn-logout{font-size:12px;font-weight:600;padding:7px 15px;border:1px solid var(--line);border-radius:999px;transition:background .2s,border-color .2s}
 .btn-logout:hover{background:var(--bg-3);border-color:rgba(255,255,255,.25)}
 
+/* ── tabs ── */
+.tab-nav{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--bg)}
+.tab-btn{padding:12px 18px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--red)}
+
 main{max-width:1420px;margin:0 auto;padding:24px 24px 60px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
 
 /* ── stats ── */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:22px}
 .stat-card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
 .stat-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .stat-val{font-family:var(--display);font-weight:900;font-stretch:76%;font-size:38px;line-height:1}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:4px}
 .stat-card.wide{grid-column:span 2}
 .top-list{display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .top-row{display:flex;align-items:center;gap:8px}
@@ -69,15 +80,18 @@ main{max-width:1420px;margin:0 auto;padding:24px 24px 60px}
 
 /* ── filter bar ── */
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;padding:14px 16px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r)}
-.filter-bar input{background:var(--bg-3);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text);transition:border-color .2s}
-.filter-bar input:focus{outline:none;border-color:var(--red)}
+.filter-bar input,.filter-bar select{background:var(--bg-3);border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text);transition:border-color .2s}
+.filter-bar select{padding-right:30px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A968F' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.filter-bar input:focus,.filter-bar select:focus{outline:none;border-color:var(--red)}
 .f-search{flex:1;min-width:160px}
 .f-sm{width:150px}
-.btn-search,.btn-export{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:8px 15px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn-search,.btn-export,.btn-new{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:8px 15px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .btn-search{background:var(--red);color:#fff}
 .btn-search:hover{background:var(--red-2)}
 .btn-export{border:1px solid var(--line)}
 .btn-export:hover{background:var(--bg-3);border-color:rgba(255,255,255,.25)}
+.btn-new{background:var(--bg-3);border:1px solid var(--line)}
+.btn-new:hover{background:#262626;border-color:rgba(255,255,255,.25)}
 .pg-info-top{font-size:12px;color:var(--muted);white-space:nowrap}
 
 /* ── table ── */
@@ -95,6 +109,21 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
 .wa-link:hover{text-decoration:underline}
 .empty-row td{text-align:center;color:var(--muted);padding:48px;cursor:default;white-space:normal}
 
+/* ── status badges ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:capitalize;white-space:nowrap;cursor:default}
+.badge-pendente{background:rgba(234,179,8,.15);color:#EAB308}
+.badge-pago{background:rgba(34,197,94,.15);color:#22C55E}
+.badge-entregue{background:rgba(59,130,246,.15);color:#3B82F6}
+.badge-cancelado{background:rgba(107,114,128,.15);color:#9CA3AF}
+
+/* ── quick-status select ── */
+.status-select{background:transparent;border:0;font-size:11px;font-weight:600;padding:3px 20px 3px 9px;border-radius:999px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='currentColor' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}
+.status-select:focus{outline:none}
+.status-wrap-pendente .status-select{background-color:rgba(234,179,8,.15);color:#EAB308}
+.status-wrap-pago     .status-select{background-color:rgba(34,197,94,.15);color:#22C55E}
+.status-wrap-entregue .status-select{background-color:rgba(59,130,246,.15);color:#3B82F6}
+.status-wrap-cancelado .status-select{background-color:rgba(107,114,128,.15);color:#9CA3AF}
+
 /* ── pagination ── */
 .pag-row{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 .pg-btn{min-width:34px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;transition:background .15s,border-color .15s,color .15s;display:flex;align-items:center;justify-content:center}
@@ -102,10 +131,10 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
 .pg-btn:disabled{opacity:.35;pointer-events:none}
 .pg-btn.active{background:var(--red);border-color:var(--red);color:#fff}
 
-/* ── modal ── */
+/* ── modals ── */
 .modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
 .modal-overlay.open{opacity:1;visibility:visible}
-.modal{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;max-width:540px;width:100%;max-height:82vh;overflow-y:auto;transform:translateY(14px);transition:transform .2s}
+.modal{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto;transform:translateY(14px);transition:transform .2s}
 .modal-overlay.open .modal{transform:none}
 .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
 .modal-head h2{font-family:var(--display);font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:20px;line-height:1}
@@ -116,6 +145,66 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
 .detail-item.span-2{grid-column:span 2}
 .d-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .d-value{font-size:13.5px;word-break:break-word}
+.modal-actions{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.btn-edit{padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.btn-edit:hover{background:var(--bg-3);border-color:rgba(255,255,255,.25)}
+.btn-delete{padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;color:var(--red);border:1px solid rgba(237,50,28,.35);transition:background .2s}
+.btn-delete:hover{background:rgba(237,50,28,.1)}
+
+/* ── form modal ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .span-2{grid-column:span 2}
+.form-err{font-size:13px;color:var(--red);min-height:18px;margin-top:4px}
+.areas-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip-label{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:12px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.chip-label input{position:absolute;opacity:0;width:0;height:0}
+.chip-label:has(input:checked){background:var(--red);border-color:var(--red);color:#fff}
+
+/* ── item rows in pedido form ── */
+.item-rows{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.item-row{display:grid;grid-template-columns:1fr 100px 80px 36px;gap:8px;align-items:center}
+.item-row select,.item-row input[type=number]{background:var(--bg-3);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--text);transition:border-color .2s;width:100%}
+.item-row select:focus,.item-row input:focus{outline:none;border-color:var(--red)}
+.btn-rm-item{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);transition:background .15s,color .15s}
+.btn-rm-item:hover{background:rgba(237,50,28,.15);color:var(--red);border-color:rgba(237,50,28,.35)}
+.btn-add-item{font-size:12px;font-weight:600;color:var(--muted);padding:7px 0;transition:color .15s;text-align:left}
+.btn-add-item:hover{color:var(--text)}
+.total-row{font-size:13px;font-weight:600;text-align:right;margin-top:6px;color:var(--muted)}
+.total-row span{color:var(--text)}
+.lookup-wrap{position:relative}
+.lookup-results{position:absolute;top:100%;left:0;right:0;background:var(--bg-3);border:1px solid var(--line);border-radius:10px;z-index:10;overflow:hidden;display:none}
+.lookup-results.show{display:block}
+.lookup-item{padding:9px 12px;cursor:pointer;font-size:13px;transition:background .12s}
+.lookup-item:hover{background:var(--bg-2)}
+
+/* ── confirm overlay ── */
+.confirm-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+.confirm-overlay.open{opacity:1;visibility:visible}
+.confirm-box{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:28px 28px 22px;max-width:380px;width:100%;text-align:center}
+.confirm-box h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.confirm-box p{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.confirm-btns{display:flex;gap:10px;justify-content:center}
+.btn-confirm-cancel{padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);transition:background .2s}
+.btn-confirm-cancel:hover{background:var(--bg-3)}
+.btn-confirm-delete{padding:10px 22px;border-radius:999px;font-size:13px;font-weight:600;background:var(--red);color:#fff;transition:background .2s,opacity .2s}
+.btn-confirm-delete:hover{background:var(--red-2)}
+.btn-confirm-delete:disabled{opacity:.6;pointer-events:none}
+
+/* ── grade de produção ── */
+.grade-section{margin-top:32px}
+.grade-title{font-family:var(--display);font-weight:900;font-stretch:76%;text-transform:uppercase;font-size:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.grade-table-wrap{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.grade-scroll{overflow-x:auto}
+.grade-table{width:100%;border-collapse:collapse;white-space:nowrap}
+.grade-table th,.grade-table td{padding:9px 12px;text-align:center;font-size:12px;border-right:1px solid var(--line)}
+.grade-table th:last-child,.grade-table td:last-child{border-right:0}
+.grade-table thead th{background:var(--bg-2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.grade-table thead th:first-child{text-align:left}
+.grade-table tbody tr{border-bottom:1px solid var(--line)}
+.grade-table tbody tr:last-child{border-bottom:0}
+.grade-table td:first-child{text-align:left;font-weight:600}
+.grade-table tfoot td{background:var(--bg-2);font-weight:700;border-top:1px solid var(--line)}
+.grade-cell-0{color:var(--muted)}
 
 /* ── responsive table → cards ── */
 @media(max-width:680px){
@@ -128,6 +217,9 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
   .td-areas{white-space:normal}
   .stat-card.wide{grid-column:auto}
   .f-sm{width:100%}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .span-2{grid-column:auto}
+  .item-row{grid-template-columns:1fr 90px 70px 36px}
 }
 </style>
 </head>
@@ -164,63 +256,299 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
     <button class="btn-logout" id="btn-logout">Sair</button>
   </header>
 
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="inscricoes">Inscrições</button>
+    <button class="tab-btn" data-tab="camisetas">Camisetas</button>
+  </nav>
+
   <main>
 
-    <!-- stats -->
-    <div class="stats" id="stats">
-      <div class="stat-card">
-        <div class="stat-label">Total de inscritos</div>
-        <div class="stat-val" id="stat-total">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Inscritos hoje</div>
-        <div class="stat-val" id="stat-hoje">—</div>
-      </div>
-      <div class="stat-card wide">
-        <div class="stat-label">Top 5 igrejas</div>
-        <div class="top-list" id="stat-igrejas"></div>
-      </div>
-    </div>
+    <!-- ══ TAB: Inscrições ══ -->
+    <div class="tab-panel active" id="panel-inscricoes">
 
-    <!-- filter bar -->
-    <form class="filter-bar" id="filter-form" autocomplete="off">
-      <input class="f-search" id="q" type="search" placeholder="Buscar nome, e-mail, telefone, igreja ou cidade…">
-      <input class="f-sm" id="f-igreja" type="text" placeholder="Igreja">
-      <input class="f-sm" id="f-vocacao" type="text" placeholder="Vocação">
-      <button class="btn-search" type="submit">Buscar</button>
-      <button class="btn-export" type="button" id="btn-export">↓ CSV</button>
-      <span class="pg-info-top" id="pg-info"></span>
-    </form>
-
-    <!-- table -->
-    <div class="table-wrap">
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Nome</th><th>Idade</th><th>WhatsApp</th><th>Igreja</th>
-              <th>Cidade</th><th>Vocação</th><th>Áreas</th><th>Data</th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
+      <!-- stats -->
+      <div class="stats" id="ins-stats">
+        <div class="stat-card">
+          <div class="stat-label">Total de inscritos</div>
+          <div class="stat-val" id="stat-total">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Inscritos hoje</div>
+          <div class="stat-val" id="stat-hoje">—</div>
+        </div>
+        <div class="stat-card wide">
+          <div class="stat-label">Top 5 igrejas</div>
+          <div class="top-list" id="stat-igrejas"></div>
+        </div>
       </div>
-    </div>
 
-    <!-- pagination -->
-    <div class="pag-row" id="pagination"></div>
+      <!-- filter bar -->
+      <form class="filter-bar" id="ins-filter-form" autocomplete="off">
+        <input class="f-search" id="q" type="search" placeholder="Buscar nome, e-mail, telefone, igreja ou cidade…">
+        <input class="f-sm" id="f-igreja" type="text" placeholder="Igreja">
+        <input class="f-sm" id="f-vocacao" type="text" placeholder="Vocação">
+        <button class="btn-search" type="submit">Buscar</button>
+        <button class="btn-new" type="button" id="btn-nova-inscricao">+ Nova inscrição</button>
+        <button class="btn-export" type="button" id="btn-export-ins">↓ CSV</button>
+        <span class="pg-info-top" id="ins-pg-info"></span>
+      </form>
+
+      <!-- table -->
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th><th>Idade</th><th>WhatsApp</th><th>Igreja</th>
+                <th>Cidade</th><th>Vocação</th><th>Áreas</th><th>Data</th>
+              </tr>
+            </thead>
+            <tbody id="ins-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pag-row" id="ins-pagination"></div>
+
+    </div><!-- /panel-inscricoes -->
+
+    <!-- ══ TAB: Camisetas ══ -->
+    <div class="tab-panel" id="panel-camisetas">
+
+      <!-- stats -->
+      <div class="stats" id="cam-stats">
+        <div class="stat-card">
+          <div class="stat-label">Total arrecadado</div>
+          <div class="stat-val" id="cam-arrecadado">—</div>
+          <div class="stat-sub">pago + entregue</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pendente</div>
+          <div class="stat-val" id="cam-pendente">—</div>
+        </div>
+        <div class="stat-card wide">
+          <div class="stat-label">Por modelo (excl. cancelados)</div>
+          <div class="top-list" id="cam-por-modelo"></div>
+        </div>
+      </div>
+
+      <!-- filter bar -->
+      <form class="filter-bar" id="cam-filter-form" autocomplete="off">
+        <input class="f-search" id="cam-q" type="search" placeholder="Buscar nome, telefone ou igreja…">
+        <select class="f-sm" id="cam-status">
+          <option value="">Todos os status</option>
+          <option value="pendente">Pendente</option>
+          <option value="pago">Pago</option>
+          <option value="entregue">Entregue</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <select class="f-sm" id="cam-modelo">
+          <option value="">Todos os modelos</option>
+        </select>
+        <button class="btn-search" type="submit">Buscar</button>
+        <button class="btn-new" type="button" id="btn-novo-pedido">+ Novo pedido</button>
+        <button class="btn-export" type="button" id="btn-export-pedidos">↓ CSV pedidos</button>
+        <button class="btn-export" type="button" id="btn-export-grade">↓ CSV grade</button>
+        <span class="pg-info-top" id="cam-pg-info"></span>
+      </form>
+
+      <!-- table -->
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th><th>Telefone</th><th>Igreja</th>
+                <th>Itens</th><th>Total</th><th>Forma</th><th>Status</th><th>Data</th>
+              </tr>
+            </thead>
+            <tbody id="cam-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pag-row" id="cam-pagination"></div>
+
+      <!-- grade de produção -->
+      <div class="grade-section">
+        <div class="grade-title">
+          Grade de produção
+          <small style="font-size:11px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0">exclui cancelados</small>
+        </div>
+        <div class="grade-table-wrap">
+          <div class="grade-scroll">
+            <table class="grade-table">
+              <thead id="grade-thead"></thead>
+              <tbody id="grade-tbody"></tbody>
+              <tfoot id="grade-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel-camisetas -->
 
   </main>
 </div>
 
-<!-- ── detail modal ── -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name">
-  <div class="modal" id="modal">
+<!-- ── Detail modal (inscrição) ── -->
+<div class="modal-overlay" id="ins-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ins-modal-name">
+  <div class="modal">
     <div class="modal-head">
-      <h2 id="modal-name"></h2>
-      <button class="btn-close" id="btn-close" aria-label="Fechar">✕</button>
+      <h2 id="ins-modal-name"></h2>
+      <button class="btn-close" id="ins-btn-close" aria-label="Fechar">✕</button>
     </div>
-    <div class="detail-grid" id="modal-body"></div>
+    <div class="detail-grid" id="ins-modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn-edit" id="ins-btn-edit">Editar</button>
+      <button class="btn-delete" id="ins-btn-delete">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Form modal (inscrição: criar / editar) ── -->
+<div class="modal-overlay" id="ins-form-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="ins-form-title">Nova inscrição</h2>
+      <button class="btn-close" id="ins-form-close" aria-label="Fechar">✕</button>
+    </div>
+    <form id="ins-form" autocomplete="off">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label for="if-nome">Nome completo</label>
+          <input id="if-nome" type="text" required placeholder="Nome completo">
+        </div>
+        <div class="field">
+          <label for="if-email">E-mail</label>
+          <input id="if-email" type="email" required placeholder="email@exemplo.com">
+        </div>
+        <div class="field">
+          <label for="if-telefone">WhatsApp</label>
+          <input id="if-telefone" type="tel" required placeholder="(99) 99999-9999">
+        </div>
+        <div class="field">
+          <label for="if-igreja">Igreja</label>
+          <input id="if-igreja" type="text" required placeholder="Nome da igreja">
+        </div>
+        <div class="field">
+          <label for="if-idade">Idade</label>
+          <input id="if-idade" type="number" required min="10" max="99" placeholder="ex.: 25">
+        </div>
+        <div class="field">
+          <label for="if-cidade">Cidade</label>
+          <input id="if-cidade" type="text" required placeholder="Cidade">
+        </div>
+        <div class="field">
+          <label for="if-vocacao">Vocação / profissão</label>
+          <input id="if-vocacao" type="text" required placeholder="O que você faz?">
+        </div>
+        <div class="field span-2">
+          <label>Áreas de interesse</label>
+          <div class="areas-wrap" id="if-areas">
+            <label class="chip-label"><input type="checkbox" name="areas" value="Louvor"><span>Louvor</span></label>
+            <label class="chip-label"><input type="checkbox" name="areas" value="Mídia e comunicação"><span>Mídia e comunicação</span></label>
+            <label class="chip-label"><input type="checkbox" name="areas" value="Evangelismo"><span>Evangelismo</span></label>
+            <label class="chip-label"><input type="checkbox" name="areas" value="Missões"><span>Missões</span></label>
+            <label class="chip-label"><input type="checkbox" name="areas" value="Intercessão"><span>Intercessão</span></label>
+            <label class="chip-label"><input type="checkbox" name="areas" value="Ação social"><span>Ação social</span></label>
+            <label class="chip-label"><input type="checkbox" name="areas" value="Ensino"><span>Ensino</span></label>
+            <label class="chip-label"><input type="checkbox" name="areas" value="Outra"><span>Outra</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-err" id="ins-form-err" role="alert"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" type="submit" id="ins-form-submit" style="margin-top:0;width:auto;padding:10px 28px">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Detail modal (pedido) ── -->
+<div class="modal-overlay" id="cam-modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="cam-modal-name"></h2>
+      <button class="btn-close" id="cam-btn-close" aria-label="Fechar">✕</button>
+    </div>
+    <div class="detail-grid" id="cam-modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn-edit" id="cam-btn-edit">Editar</button>
+      <button class="btn-delete" id="cam-btn-delete">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Form modal (pedido: criar / editar) ── -->
+<div class="modal-overlay" id="cam-form-overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="cam-form-title">Novo pedido</h2>
+      <button class="btn-close" id="cam-form-close" aria-label="Fechar">✕</button>
+    </div>
+    <form id="cam-form" autocomplete="off">
+      <div class="form-grid">
+        <div class="field span-2 lookup-wrap">
+          <label for="cf-lookup">Buscar inscrição (opcional)</label>
+          <input id="cf-lookup" type="text" placeholder="Nome ou telefone…" autocomplete="off">
+          <div class="lookup-results" id="cf-lookup-results"></div>
+        </div>
+        <div class="field">
+          <label for="cf-nome">Nome</label>
+          <input id="cf-nome" type="text" required placeholder="Nome do comprador">
+        </div>
+        <div class="field">
+          <label for="cf-telefone">Telefone</label>
+          <input id="cf-telefone" type="tel" required placeholder="(99) 99999-9999">
+        </div>
+        <div class="field">
+          <label for="cf-igreja">Igreja</label>
+          <input id="cf-igreja" type="text" placeholder="Igreja (opcional)">
+        </div>
+        <div class="field">
+          <label for="cf-forma">Forma de pagamento</label>
+          <select id="cf-forma">
+            <option value="Pix">Pix</option>
+            <option value="dinheiro">Dinheiro</option>
+            <option value="cartão">Cartão</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-status">Status</label>
+          <select id="cf-status">
+            <option value="pendente">Pendente</option>
+            <option value="pago">Pago</option>
+            <option value="entregue">Entregue</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label for="cf-obs">Observações</label>
+          <textarea id="cf-obs" placeholder="Observações opcionais…"></textarea>
+        </div>
+        <div class="field span-2">
+          <label>Itens</label>
+          <div class="item-rows" id="cf-items"></div>
+          <button class="btn-add-item" type="button" id="cf-add-item">+ Adicionar item</button>
+          <div class="total-row">Total: <span id="cf-total">R$ 0,00</span></div>
+        </div>
+      </div>
+      <div class="form-err" id="cam-form-err" role="alert"></div>
+      <div class="modal-actions">
+        <button class="btn-primary" type="submit" id="cam-form-submit" style="margin-top:0;width:auto;padding:10px 28px">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Confirm delete overlay ── -->
+<div class="confirm-overlay" id="confirm-overlay">
+  <div class="confirm-box">
+    <h3 id="confirm-title">Confirmar exclusão</h3>
+    <p id="confirm-msg">Esta ação não pode ser desfeita.</p>
+    <div class="confirm-btns">
+      <button class="btn-confirm-cancel" id="confirm-cancel">Cancelar</button>
+      <button class="btn-confirm-delete" id="confirm-ok">Excluir</button>
+    </div>
   </div>
 </div>
 
@@ -228,211 +556,15 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
 (() => {
   'use strict';
 
-  let state = { q: '', igreja: '', vocacao: '', page: 1 };
-
-  const $  = (id) => document.getElementById(id);
-  const loginEl   = $('login');
-  const appEl     = $('app');
-  const loginForm = $('login-form');
-  const loginErr  = $('login-err');
-  const loginBtn  = $('login-btn');
-  const statTotal = $('stat-total');
-  const statHoje  = $('stat-hoje');
-  const statIgrejas = $('stat-igrejas');
-  const qInput    = $('q');
-  const igrejaInput = $('f-igreja');
-  const vocacaoInput= $('f-vocacao');
-  const tbody     = $('tbody');
-  const paginationEl = $('pagination');
-  const pgInfo    = $('pg-info');
-  const modalOverlay = $('modal-overlay');
-  const modalName = $('modal-name');
-  const modalBody = $('modal-body');
-
-  // ── login ──────────────────────────────────────────────────────────────────
-  loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    loginErr.textContent = '';
-    loginBtn.disabled = true;
-    loginBtn.textContent = 'Entrando…';
-    try {
-      const r = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: $('password').value }),
-      });
-      const json = await r.json();
-      if (!r.ok) {
-        loginErr.textContent = json.error || 'Erro ao entrar.';
-        loginBtn.disabled = false;
-        loginBtn.textContent = 'Entrar';
-        return;
-      }
-      showApp();
-      await loadData();
-    } catch {
-      loginErr.textContent = 'Erro de conexão.';
-      loginBtn.disabled = false;
-      loginBtn.textContent = 'Entrar';
-    }
-  });
-
-  // ── logout ─────────────────────────────────────────────────────────────────
-  $('btn-logout').addEventListener('click', async () => {
-    await fetch('/api/admin/logout', { method: 'POST' });
-    location.reload();
-  });
-
-  // ── filter ─────────────────────────────────────────────────────────────────
-  $('filter-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    state = { q: qInput.value.trim(), igreja: igrejaInput.value.trim(), vocacao: vocacaoInput.value.trim(), page: 1 };
-    loadData();
-  });
-
-  // ── export ─────────────────────────────────────────────────────────────────
-  $('btn-export').addEventListener('click', () => {
-    const p = new URLSearchParams();
-    if (state.q) p.set('q', state.q);
-    if (state.igreja) p.set('igreja', state.igreja);
-    if (state.vocacao) p.set('vocacao', state.vocacao);
-    location.href = '/api/admin/export.csv?' + p;
-  });
-
-  // ── modal ──────────────────────────────────────────────────────────────────
-  modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
-  $('btn-close').addEventListener('click', closeModal);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-  // ── init ───────────────────────────────────────────────────────────────────
-  async function init() {
-    setLoadingRow();
-    try {
-      const r = await fetch('/api/admin/inscricoes');
-      if (r.status === 401) { showLogin(); return; }
-      const data = await r.json();
-      showApp();
-      render(data);
-    } catch {
-      showLogin();
-    }
+  // ── helpers ─────────────────────────────────────────────────────────────────
+  const $ = (id) => document.getElementById(id);
+  const fmtMoney = (c) => 'R$ ' + (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+  function formatPhone(d) {
+    const s = String(d || '').replace(/\D/g, '');
+    if (s.length === 11) return `(${s.slice(0,2)}) ${s.slice(2,7)}-${s.slice(7)}`;
+    if (s.length === 10) return `(${s.slice(0,2)}) ${s.slice(2,6)}-${s.slice(6)}`;
+    return s;
   }
-
-  async function loadData() {
-    setLoadingRow();
-    const p = new URLSearchParams();
-    if (state.q) p.set('q', state.q);
-    if (state.igreja) p.set('igreja', state.igreja);
-    if (state.vocacao) p.set('vocacao', state.vocacao);
-    p.set('page', state.page);
-    try {
-      const r = await fetch('/api/admin/inscricoes?' + p);
-      if (r.status === 401) { location.reload(); return; }
-      render(await r.json());
-    } catch {
-      emptyRow('Erro ao carregar. Recarregue a página.');
-    }
-  }
-
-  function render(data) {
-    if (data.stats) renderStats(data.stats);
-    renderTable(data.rows || []);
-    renderPagination(data.page, data.pages, data.total_filtered);
-  }
-
-  // ── stats ──────────────────────────────────────────────────────────────────
-  function renderStats(s) {
-    statTotal.textContent = s.total ?? '—';
-    statHoje.textContent  = s.hoje  ?? '—';
-    statIgrejas.innerHTML = '';
-    (s.top_igrejas || []).forEach((item, i) => {
-      const row = document.createElement('div');
-      row.className = 'top-row';
-
-      const rank = document.createElement('span');
-      rank.className = 'top-rank';
-      rank.textContent = `#${i + 1}`;
-
-      const name = document.createElement('span');
-      name.className = 'top-name';
-      name.textContent = item.igreja;
-
-      const count = document.createElement('span');
-      count.className = 'top-count';
-      count.textContent = item.count;
-
-      row.append(rank, name, count);
-      statIgrejas.appendChild(row);
-    });
-  }
-
-  // ── table ──────────────────────────────────────────────────────────────────
-  function renderTable(rows) {
-    tbody.innerHTML = '';
-    if (!rows.length) { emptyRow('Nenhuma inscrição encontrada.'); return; }
-    for (const row of rows) {
-      const tr = document.createElement('tr');
-      tr.addEventListener('click', () => showDetail(row));
-
-      const cols = [
-        { label: 'Nome',    text: row.nome },
-        { label: 'Idade',   text: row.idade ?? '—' },
-        { label: 'WhatsApp',text: null, isWa: true, telefone: row.telefone },
-        { label: 'Igreja',  text: row.igreja },
-        { label: 'Cidade',  text: row.cidade ?? '—' },
-        { label: 'Vocação', text: row.vocacao ?? '—' },
-        { label: 'Áreas',   text: Array.isArray(row.areas) ? row.areas.join(', ') : '', isAreas: true },
-        { label: 'Data',    text: row.created_at ? new Date(row.created_at).toLocaleDateString('pt-BR') : '—', isDate: true },
-      ];
-
-      for (const col of cols) {
-        const td = document.createElement('td');
-        td.dataset.label = col.label;
-        if (col.isDate)  td.className = 'td-data';
-        if (col.isAreas) td.className = 'td-areas';
-
-        if (col.isWa && col.telefone) {
-          const a = document.createElement('a');
-          a.className = 'wa-link';
-          a.href = `https://wa.me/55${col.telefone}`;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.textContent = formatPhone(col.telefone);
-          a.addEventListener('click', (e) => e.stopPropagation());
-          td.appendChild(a);
-        } else {
-          td.textContent = col.text ?? '—';
-        }
-        tr.appendChild(td);
-      }
-      tbody.appendChild(tr);
-    }
-  }
-
-  // ── pagination ─────────────────────────────────────────────────────────────
-  function renderPagination(page, pages, total) {
-    paginationEl.innerHTML = '';
-    pgInfo.textContent = total != null ? `${total} inscrit${total === 1 ? 'o' : 'os'}` : '';
-    if (!pages || pages <= 1) return;
-
-    const prev = mkPgBtn('←', page <= 1);
-    prev.addEventListener('click', () => { state.page--; loadData(); });
-    paginationEl.appendChild(prev);
-
-    const start = Math.max(1, page - 3);
-    const end   = Math.min(pages, start + 6);
-    for (let i = start; i <= end; i++) {
-      const btn = mkPgBtn(i, false, i === page);
-      const p = i;
-      btn.addEventListener('click', () => { state.page = p; loadData(); });
-      paginationEl.appendChild(btn);
-    }
-
-    const next = mkPgBtn('→', page >= pages);
-    next.addEventListener('click', () => { state.page++; loadData(); });
-    paginationEl.appendChild(next);
-  }
-
   function mkPgBtn(label, disabled, active) {
     const b = document.createElement('button');
     b.className = 'pg-btn' + (active ? ' active' : '');
@@ -441,12 +573,199 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
     return b;
   }
 
-  // ── detail modal ───────────────────────────────────────────────────────────
-  function showDetail(row) {
-    const dados = row.dados || {};
-    modalName.textContent = row.nome;
-    modalBody.innerHTML = '';
+  // ── config ──────────────────────────────────────────────────────────────────
+  let camModelos = [];
+  let camTamanhos = [];
 
+  // ── tabs ────────────────────────────────────────────────────────────────────
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('panel-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'camisetas' && !camLoaded) loadPedidos();
+    });
+  });
+
+  // ── login ───────────────────────────────────────────────────────────────────
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    $('login-err').textContent = '';
+    $('login-btn').disabled = true;
+    $('login-btn').textContent = 'Entrando…';
+    try {
+      const r = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: $('password').value }),
+      });
+      const json = await r.json();
+      if (!r.ok) {
+        $('login-err').textContent = json.error || 'Erro ao entrar.';
+        $('login-btn').disabled = false;
+        $('login-btn').textContent = 'Entrar';
+        return;
+      }
+      showApp();
+      await loadInscricoes();
+    } catch {
+      $('login-err').textContent = 'Erro de conexão.';
+      $('login-btn').disabled = false;
+      $('login-btn').textContent = 'Entrar';
+    }
+  });
+
+  $('btn-logout').addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    location.reload();
+  });
+
+  function showApp()  { $('login').style.display = 'none';  $('app').classList.add('visible'); }
+  function showLogin(){ $('login').style.display = 'flex'; $('app').classList.remove('visible'); }
+
+  // ════════════════════════════════════════════════════════════════════════════
+  // INSCRIÇÕES
+  // ════════════════════════════════════════════════════════════════════════════
+  let insState = { q: '', igreja: '', vocacao: '', page: 1 };
+  let insDetailRow = null;
+
+  $('ins-filter-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    insState = { q: $('q').value.trim(), igreja: $('f-igreja').value.trim(), vocacao: $('f-vocacao').value.trim(), page: 1 };
+    loadInscricoes();
+  });
+  $('btn-export-ins').addEventListener('click', () => {
+    const p = new URLSearchParams();
+    if (insState.q)      p.set('q', insState.q);
+    if (insState.igreja)  p.set('igreja', insState.igreja);
+    if (insState.vocacao) p.set('vocacao', insState.vocacao);
+    location.href = '/api/admin/export.csv?' + p;
+  });
+
+  async function loadInscricoes() {
+    insLoadingRow();
+    const p = new URLSearchParams();
+    if (insState.q)      p.set('q', insState.q);
+    if (insState.igreja)  p.set('igreja', insState.igreja);
+    if (insState.vocacao) p.set('vocacao', insState.vocacao);
+    p.set('page', insState.page);
+    try {
+      const r = await fetch('/api/admin/inscricoes?' + p);
+      if (r.status === 401) { location.reload(); return; }
+      const data = await r.json();
+      if (data.stats) renderInsStats(data.stats);
+      renderInsTable(data.rows || []);
+      renderInsPag(data.page, data.pages, data.total_filtered);
+    } catch {
+      insEmptyRow('Erro ao carregar. Recarregue a página.');
+    }
+  }
+
+  function renderInsStats(s) {
+    $('stat-total').textContent = s.total ?? '—';
+    $('stat-hoje').textContent  = s.hoje  ?? '—';
+    const el = $('stat-igrejas');
+    el.innerHTML = '';
+    (s.top_igrejas || []).forEach((item, i) => {
+      const row = document.createElement('div'); row.className = 'top-row';
+      const rank = document.createElement('span'); rank.className = 'top-rank'; rank.textContent = `#${i+1}`;
+      const name = document.createElement('span'); name.className = 'top-name'; name.textContent = item.igreja;
+      const count = document.createElement('span'); count.className = 'top-count'; count.textContent = item.count;
+      row.append(rank, name, count); el.appendChild(row);
+    });
+  }
+
+  function renderInsTable(rows) {
+    const tbody = $('ins-tbody');
+    tbody.innerHTML = '';
+    if (!rows.length) { insEmptyRow('Nenhuma inscrição encontrada.'); return; }
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      tr.addEventListener('click', () => openInsDetail(row));
+      const cols = [
+        { label:'Nome',    text: row.nome },
+        { label:'Idade',   text: row.idade ?? '—' },
+        { label:'WhatsApp', isWa: true, telefone: row.telefone },
+        { label:'Igreja',  text: row.igreja },
+        { label:'Cidade',  text: row.cidade ?? '—' },
+        { label:'Vocação', text: row.vocacao ?? '—' },
+        { label:'Áreas',   text: Array.isArray(row.areas) ? row.areas.join(', ') : '', isAreas: true },
+        { label:'Data',    text: row.created_at ? new Date(row.created_at).toLocaleDateString('pt-BR') : '—', isDate: true },
+      ];
+      for (const col of cols) {
+        const td = document.createElement('td');
+        td.dataset.label = col.label;
+        if (col.isDate)  td.className = 'td-data';
+        if (col.isAreas) td.className = 'td-areas';
+        if (col.isWa && col.telefone) {
+          const a = document.createElement('a');
+          a.className = 'wa-link';
+          a.href = `https://wa.me/55${col.telefone}`;
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = formatPhone(col.telefone);
+          a.addEventListener('click', e => e.stopPropagation());
+          td.appendChild(a);
+        } else {
+          td.textContent = col.text ?? '—';
+        }
+        tr.appendChild(td);
+      }
+      $('ins-tbody').appendChild(tr);
+    }
+  }
+
+  function renderInsPag(page, pages, total) {
+    const el = $('ins-pagination');
+    el.innerHTML = '';
+    $('ins-pg-info').textContent = total != null ? `${total} inscrit${total===1?'o':'os'}` : '';
+    if (!pages || pages <= 1) return;
+    const prev = mkPgBtn('←', page <= 1);
+    prev.addEventListener('click', () => { insState.page--; loadInscricoes(); });
+    el.appendChild(prev);
+    const start = Math.max(1, page - 3), end = Math.min(pages, start + 6);
+    for (let i = start; i <= end; i++) {
+      const btn = mkPgBtn(i, false, i === page);
+      const p = i; btn.addEventListener('click', () => { insState.page = p; loadInscricoes(); });
+      el.appendChild(btn);
+    }
+    const next = mkPgBtn('→', page >= pages);
+    next.addEventListener('click', () => { insState.page++; loadInscricoes(); });
+    el.appendChild(next);
+  }
+
+  function insLoadingRow() {
+    $('ins-tbody').innerHTML = '';
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 8; td.className = 'empty-row'; td.textContent = 'Carregando…';
+    tr.appendChild(td); $('ins-tbody').appendChild(tr);
+  }
+  function insEmptyRow(msg) {
+    $('ins-tbody').innerHTML = '';
+    const tr = document.createElement('tr'); tr.className = 'empty-row';
+    const td = document.createElement('td'); td.colSpan = 8; td.textContent = msg;
+    tr.appendChild(td); $('ins-tbody').appendChild(tr);
+  }
+
+  // ── detail modal ─────────────────────────────────────────────────────────────
+  $('ins-modal-overlay').addEventListener('click', e => { if (e.target === $('ins-modal-overlay')) closeInsDetail(); });
+  $('ins-btn-close').addEventListener('click', closeInsDetail);
+  $('ins-btn-edit').addEventListener('click', () => { closeInsDetail(); openInsForm(insDetailRow); });
+  $('ins-btn-delete').addEventListener('click', () => {
+    closeInsDetail();
+    confirmDelete(`Excluir inscrição de ${insDetailRow.nome}?`, 'Esta ação não pode ser desfeita.', async () => {
+      const r = await fetch(`/api/admin/inscricoes/${insDetailRow.id}`, { method: 'DELETE' });
+      if (!r.ok) { const d = await r.json(); alert(d.error || 'Erro ao excluir.'); return; }
+      loadInscricoes();
+    });
+  });
+
+  function openInsDetail(row) {
+    insDetailRow = row;
+    const dados = row.dados || {};
+    $('ins-modal-name').textContent = row.nome;
+    const body = $('ins-modal-body');
+    body.innerHTML = '';
     const fields = [
       ['Nome',         dados.nome],
       ['E-mail',       dados.email],
@@ -461,69 +780,578 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
       ['ID',           row.id],
       ['Data',         row.created_at ? new Date(row.created_at).toLocaleString('pt-BR') : null],
     ];
-
     for (const [label, value, wide] of fields) {
       if (value === null || value === undefined || value === '') continue;
       const div = document.createElement('div');
       div.className = 'detail-item' + (wide ? ' span-2' : '');
-      const lbl = document.createElement('span');
-      lbl.className = 'd-label';
-      lbl.textContent = label;
-      const val = document.createElement('span');
-      val.className = 'd-value';
-      val.textContent = String(value);
-      div.append(lbl, val);
-      modalBody.appendChild(div);
+      const lbl = document.createElement('span'); lbl.className = 'd-label'; lbl.textContent = label;
+      const val = document.createElement('span'); val.className = 'd-value'; val.textContent = String(value);
+      div.append(lbl, val); body.appendChild(div);
     }
-
-    modalOverlay.classList.add('open');
+    $('ins-modal-overlay').classList.add('open');
     document.body.style.overflow = 'hidden';
-    $('btn-close').focus();
   }
+  function closeInsDetail() {
+    $('ins-modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeInsDetail(); closeInsForm();
+      closeCamDetail(); closeCamForm();
+      closeConfirm();
+    }
+  });
 
-  function closeModal() {
-    modalOverlay.classList.remove('open');
+  // ── inscription form ──────────────────────────────────────────────────────────
+  let insEditingId = null;
+
+  $('btn-nova-inscricao').addEventListener('click', () => openInsForm(null));
+  $('ins-form-overlay').addEventListener('click', e => { if (e.target === $('ins-form-overlay')) closeInsForm(); });
+  $('ins-form-close').addEventListener('click', closeInsForm);
+
+  function openInsForm(row) {
+    insEditingId = row ? row.id : null;
+    $('ins-form-title').textContent = row ? 'Editar inscrição' : 'Nova inscrição';
+    $('ins-form-err').textContent = '';
+    const dados = (row && row.dados) || {};
+    $('if-nome').value     = row ? (row.nome || '') : '';
+    $('if-email').value    = row ? (row.email || '') : '';
+    $('if-telefone').value = row ? formatPhone(row.telefone || '') : '';
+    $('if-igreja').value   = row ? (row.igreja || '') : '';
+    $('if-idade').value    = dados.idade || '';
+    $('if-cidade').value   = dados.cidade || '';
+    $('if-vocacao').value  = dados.vocacao || '';
+    document.querySelectorAll('#if-areas input[type=checkbox]').forEach(cb => {
+      cb.checked = Array.isArray(dados.areas) && dados.areas.includes(cb.value);
+    });
+    $('ins-form-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('if-nome').focus();
+  }
+  function closeInsForm() {
+    $('ins-form-overlay').classList.remove('open');
     document.body.style.overflow = '';
   }
 
-  // ── helpers ────────────────────────────────────────────────────────────────
-  function showLogin() {
-    loginEl.style.display  = 'flex';
-    appEl.classList.remove('visible');
+  $('ins-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('ins-form-submit');
+    btn.disabled = true; btn.textContent = 'Salvando…';
+    $('ins-form-err').textContent = '';
+    const areas = [...document.querySelectorAll('#if-areas input[type=checkbox]:checked')].map(cb => cb.value);
+    const payload = {
+      nome:         $('if-nome').value.trim(),
+      email:        $('if-email').value.trim(),
+      telefone:     $('if-telefone').value.trim(),
+      igreja:       $('if-igreja').value.trim(),
+      idade:        $('if-idade').value.trim(),
+      cidade:       $('if-cidade').value.trim(),
+      vocacao:      $('if-vocacao').value.trim(),
+      areas,
+    };
+    try {
+      const url    = insEditingId ? `/api/admin/inscricoes/${insEditingId}` : '/api/admin/inscricoes';
+      const method = insEditingId ? 'PUT' : 'POST';
+      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const json = await r.json();
+      if (!r.ok) {
+        $('ins-form-err').textContent = json.error || 'Erro ao salvar.';
+        btn.disabled = false; btn.textContent = 'Salvar';
+        return;
+      }
+      closeInsForm();
+      loadInscricoes();
+    } catch {
+      $('ins-form-err').textContent = 'Erro de conexão.';
+      btn.disabled = false; btn.textContent = 'Salvar';
+    }
+  });
+
+  // ════════════════════════════════════════════════════════════════════════════
+  // CAMISETAS / PEDIDOS
+  // ════════════════════════════════════════════════════════════════════════════
+  let camState = { q: '', status: '', modelo: '', page: 1 };
+  let camLoaded = false;
+  let camDetailRow = null;
+
+  $('cam-filter-form').addEventListener('submit', e => {
+    e.preventDefault();
+    camState = { q: $('cam-q').value.trim(), status: $('cam-status').value, modelo: $('cam-modelo').value, page: 1 };
+    loadPedidos();
+  });
+  $('btn-export-pedidos').addEventListener('click', () => { location.href = '/api/admin/export-pedidos.csv'; });
+  $('btn-export-grade').addEventListener('click',   () => { location.href = '/api/admin/export-grade.csv'; });
+
+  async function loadPedidos() {
+    camLoadingRow();
+    const p = new URLSearchParams();
+    if (camState.q)      p.set('q', camState.q);
+    if (camState.status) p.set('status', camState.status);
+    if (camState.modelo) p.set('modelo', camState.modelo);
+    p.set('page', camState.page);
+    try {
+      const r = await fetch('/api/admin/pedidos?' + p);
+      if (r.status === 401) { location.reload(); return; }
+      const data = await r.json();
+      camLoaded = true;
+      if (data.config) {
+        camModelos   = data.config.modelos || [];
+        camTamanhos  = data.config.tamanhos || [];
+        // populate model filter
+        const sel = $('cam-modelo');
+        while (sel.options.length > 1) sel.remove(1);
+        camModelos.forEach(m => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.nome; sel.appendChild(o); });
+      }
+      if (data.stats) renderCamStats(data.stats);
+      renderCamTable(data.rows || []);
+      renderCamPag(data.page, data.pages, data.total_filtered);
+      renderGrade(data.rows);
+    } catch {
+      camEmptyRow('Erro ao carregar. Recarregue a página.');
+    }
   }
 
-  function showApp() {
-    loginEl.style.display = 'none';
-    appEl.classList.add('visible');
+  function renderCamStats(s) {
+    $('cam-arrecadado').textContent = s.arrecadado != null ? fmtMoney(s.arrecadado) : '—';
+    $('cam-pendente').textContent   = s.pendente   != null ? fmtMoney(s.pendente)   : '—';
+    const el = $('cam-por-modelo');
+    el.innerHTML = '';
+    (s.por_modelo || []).forEach(item => {
+      const row = document.createElement('div'); row.className = 'top-row';
+      const name = document.createElement('span'); name.className = 'top-name';
+      const m = camModelos.find(c => c.id === item.modelo);
+      name.textContent = m ? m.nome : item.modelo;
+      const count = document.createElement('span'); count.className = 'top-count'; count.textContent = `${item.qtd} un.`;
+      row.append(name, count); el.appendChild(row);
+    });
   }
 
-  function setLoadingRow() {
+  function renderCamTable(rows) {
+    const tbody = $('cam-tbody');
     tbody.innerHTML = '';
-    const tr = document.createElement('tr');
-    const td = document.createElement('td');
-    td.colSpan = 8;
-    td.className = 'empty-row';
-    td.textContent = 'Carregando…';
-    tr.appendChild(td);
-    tbody.appendChild(tr);
+    if (!rows.length) { camEmptyRow('Nenhum pedido encontrado.'); return; }
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      tr.addEventListener('click', e => {
+        if (e.target.closest('.status-wrap')) return;
+        openCamDetail(row);
+      });
+
+      const itensText = (row.itens || []).map(i => {
+        const m = camModelos.find(c => c.id === i.modelo);
+        return `${m ? m.nome : i.modelo} ${i.tamanho}×${i.quantidade}`;
+      }).join(', ');
+
+      const statusWrap = document.createElement('td');
+      statusWrap.dataset.label = 'Status';
+      statusWrap.className = `status-wrap status-wrap-${row.status}`;
+      statusWrap.addEventListener('click', e => e.stopPropagation());
+      const sel = document.createElement('select');
+      sel.className = 'status-select';
+      ['pendente','pago','entregue','cancelado'].forEach(s => {
+        const o = document.createElement('option'); o.value = s; o.textContent = s;
+        if (s === row.status) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', async () => {
+        const newStatus = sel.value;
+        statusWrap.className = `status-wrap status-wrap-${newStatus}`;
+        const r2 = await fetch(`/api/admin/pedidos/${row.id}/status`, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus }),
+        });
+        if (!r2.ok) { sel.value = row.status; statusWrap.className = `status-wrap status-wrap-${row.status}`; }
+        else row.status = newStatus;
+        loadPedidos();
+      });
+      statusWrap.appendChild(sel);
+
+      const cols = [
+        { label:'Nome',     text: row.nome },
+        { label:'Telefone', isWa: true, telefone: row.telefone },
+        { label:'Igreja',   text: row.igreja || '—' },
+        { label:'Itens',    text: itensText, wide: true },
+        { label:'Total',    text: fmtMoney(row.total_centavos) },
+        { label:'Forma',    text: row.forma_pagamento },
+      ];
+      for (const col of cols) {
+        const td = document.createElement('td');
+        td.dataset.label = col.label;
+        if (col.isWa && col.telefone) {
+          const a = document.createElement('a'); a.className = 'wa-link';
+          a.href = `https://wa.me/55${col.telefone}`; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = formatPhone(col.telefone);
+          a.addEventListener('click', e => e.stopPropagation());
+          td.appendChild(a);
+        } else {
+          td.textContent = col.text ?? '—';
+          if (col.wide) { td.style.maxWidth = '260px'; td.style.overflow = 'hidden'; td.style.textOverflow = 'ellipsis'; }
+        }
+        tr.appendChild(td);
+      }
+      tr.appendChild(statusWrap);
+      const tdData = document.createElement('td');
+      tdData.dataset.label = 'Data'; tdData.className = 'td-data';
+      tdData.textContent = row.created_at ? new Date(row.created_at).toLocaleDateString('pt-BR') : '—';
+      tr.appendChild(tdData);
+      tbody.appendChild(tr);
+    }
   }
 
-  function emptyRow(msg) {
-    tbody.innerHTML = '';
-    const tr = document.createElement('tr');
-    tr.className = 'empty-row';
-    const td = document.createElement('td');
-    td.colSpan = 8;
-    td.textContent = msg;
-    tr.appendChild(td);
-    tbody.appendChild(tr);
+  function renderCamPag(page, pages, total) {
+    const el = $('cam-pagination');
+    el.innerHTML = '';
+    $('cam-pg-info').textContent = total != null ? `${total} pedido${total===1?'':'s'}` : '';
+    if (!pages || pages <= 1) return;
+    const prev = mkPgBtn('←', page <= 1);
+    prev.addEventListener('click', () => { camState.page--; loadPedidos(); });
+    el.appendChild(prev);
+    const start = Math.max(1, page - 3), end = Math.min(pages, start + 6);
+    for (let i = start; i <= end; i++) {
+      const btn = mkPgBtn(i, false, i === page);
+      const p = i; btn.addEventListener('click', () => { camState.page = p; loadPedidos(); });
+      el.appendChild(btn);
+    }
+    const next = mkPgBtn('→', page >= pages);
+    next.addEventListener('click', () => { camState.page++; loadPedidos(); });
+    el.appendChild(next);
   }
 
-  function formatPhone(d) {
-    const s = String(d || '').replace(/\D/g, '');
-    if (s.length === 11) return `(${s.slice(0,2)}) ${s.slice(2,7)}-${s.slice(7)}`;
-    if (s.length === 10) return `(${s.slice(0,2)}) ${s.slice(2,6)}-${s.slice(6)}`;
-    return s;
+  function camLoadingRow() {
+    $('cam-tbody').innerHTML = '';
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = 8; td.className = 'empty-row'; td.textContent = 'Carregando…';
+    tr.appendChild(td); $('cam-tbody').appendChild(tr);
+  }
+  function camEmptyRow(msg) {
+    $('cam-tbody').innerHTML = '';
+    const tr = document.createElement('tr'); tr.className = 'empty-row';
+    const td = document.createElement('td'); td.colSpan = 8; td.textContent = msg;
+    tr.appendChild(td); $('cam-tbody').appendChild(tr);
+  }
+
+  // ── grade de produção ─────────────────────────────────────────────────────────
+  async function renderGrade() {
+    if (!camModelos.length || !camTamanhos.length) return;
+    try {
+      const r = await fetch('/api/admin/grade');
+      if (!r.ok) return;
+      const d = await r.json();
+      const g = {};
+      for (const row of (d.rows || [])) {
+        if (!g[row.modelo]) g[row.modelo] = {};
+        g[row.modelo][row.tamanho] = (g[row.modelo][row.tamanho] || 0) + row.total;
+      }
+      buildGradeDOM(g);
+    } catch {}
+  }
+
+  function buildGradeDOM(g) {
+    // header
+    const thead = $('grade-thead');
+    const tbody = $('grade-tbody');
+    const tfoot = $('grade-tfoot');
+    thead.innerHTML = ''; tbody.innerHTML = ''; tfoot.innerHTML = '';
+
+    const headRow = document.createElement('tr');
+    ['Modelo', ...camTamanhos, 'Total'].forEach(h => {
+      const th = document.createElement('th'); th.textContent = h; headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+
+    const colTotals = {};
+    camTamanhos.forEach(t => colTotals[t] = 0);
+    let grand = 0;
+
+    camModelos.forEach(m => {
+      const tr = document.createElement('tr');
+      const tdName = document.createElement('td'); tdName.textContent = m.nome; tr.appendChild(tdName);
+      let rowTotal = 0;
+      camTamanhos.forEach(t => {
+        const val = (g[m.id] || {})[t] || 0;
+        const td = document.createElement('td');
+        td.textContent = val || '';
+        if (!val) td.className = 'grade-cell-0';
+        colTotals[t] += val;
+        rowTotal += val;
+        grand += val;
+        tr.appendChild(td);
+      });
+      const tdTotal = document.createElement('td'); tdTotal.textContent = rowTotal || '';
+      tr.appendChild(tdTotal);
+      tbody.appendChild(tr);
+    });
+
+    const ftr = document.createElement('tr');
+    const ftdName = document.createElement('td'); ftdName.textContent = 'Total'; ftr.appendChild(ftdName);
+    camTamanhos.forEach(t => {
+      const td = document.createElement('td'); td.textContent = colTotals[t] || ''; ftr.appendChild(td);
+    });
+    const ftdGrand = document.createElement('td'); ftdGrand.textContent = grand || ''; ftr.appendChild(ftdGrand);
+    tfoot.appendChild(ftr);
+  }
+
+  // ── pedido detail modal ───────────────────────────────────────────────────────
+  $('cam-modal-overlay').addEventListener('click', e => { if (e.target === $('cam-modal-overlay')) closeCamDetail(); });
+  $('cam-btn-close').addEventListener('click', closeCamDetail);
+  $('cam-btn-edit').addEventListener('click', () => { closeCamDetail(); openCamForm(camDetailRow); });
+  $('cam-btn-delete').addEventListener('click', () => {
+    closeCamDetail();
+    confirmDelete(`Excluir pedido de ${camDetailRow.nome}?`, 'Esta ação não pode ser desfeita.', async () => {
+      const r = await fetch(`/api/admin/pedidos/${camDetailRow.id}`, { method: 'DELETE' });
+      if (!r.ok) { const d = await r.json(); alert(d.error || 'Erro ao excluir.'); return; }
+      loadPedidos();
+    });
+  });
+
+  function openCamDetail(row) {
+    camDetailRow = row;
+    $('cam-modal-name').textContent = row.nome;
+    const body = $('cam-modal-body');
+    body.innerHTML = '';
+    const itensText = (row.itens || []).map(i => {
+      const m = camModelos.find(c => c.id === i.modelo);
+      return `${m ? m.nome : i.modelo} ${i.tamanho} × ${i.quantidade} (${fmtMoney(i.preco_unit_centavos)} un.)`;
+    }).join('\n');
+    const fields = [
+      ['Nome',           row.nome],
+      ['Telefone',       formatPhone(row.telefone)],
+      ['Igreja',         row.igreja],
+      ['Forma pgto',     row.forma_pagamento],
+      ['Status',         row.status],
+      ['Total',          fmtMoney(row.total_centavos)],
+      ['Itens',          itensText, true],
+      ['Observações',    row.observacoes, true],
+      ['ID',             row.id],
+      ['Data',           row.created_at ? new Date(row.created_at).toLocaleString('pt-BR') : null],
+    ];
+    for (const [label, value, wide] of fields) {
+      if (value === null || value === undefined || value === '') continue;
+      const div = document.createElement('div');
+      div.className = 'detail-item' + (wide ? ' span-2' : '');
+      const lbl = document.createElement('span'); lbl.className = 'd-label'; lbl.textContent = label;
+      const val = document.createElement('span'); val.className = 'd-value'; val.textContent = String(value);
+      div.append(lbl, val); body.appendChild(div);
+    }
+    $('cam-modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCamDetail() {
+    $('cam-modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ── pedido form ───────────────────────────────────────────────────────────────
+  let camEditingId = null;
+  let camSelectedInscricaoId = null;
+
+  $('btn-novo-pedido').addEventListener('click', () => openCamForm(null));
+  $('cam-form-overlay').addEventListener('click', e => { if (e.target === $('cam-form-overlay')) closeCamForm(); });
+  $('cam-form-close').addEventListener('click', closeCamForm);
+
+  // lookup
+  let lookupTimer = null;
+  $('cf-lookup').addEventListener('input', () => {
+    clearTimeout(lookupTimer);
+    const q = $('cf-lookup').value.trim();
+    if (q.length < 2) { $('cf-lookup-results').classList.remove('show'); return; }
+    lookupTimer = setTimeout(async () => {
+      try {
+        const r = await fetch('/api/admin/inscricoes/lookup?' + new URLSearchParams({ q }));
+        const d = await r.json();
+        const res = $('cf-lookup-results');
+        res.innerHTML = '';
+        if (!(d.rows || []).length) { res.classList.remove('show'); return; }
+        d.rows.forEach(item => {
+          const div = document.createElement('div'); div.className = 'lookup-item';
+          div.textContent = `${item.nome} — ${formatPhone(item.telefone)}${item.igreja ? ' · ' + item.igreja : ''}`;
+          div.addEventListener('click', () => {
+            camSelectedInscricaoId = item.id;
+            $('cf-nome').value     = item.nome;
+            $('cf-telefone').value = formatPhone(item.telefone);
+            $('cf-igreja').value   = item.igreja || '';
+            $('cf-lookup').value   = item.nome;
+            res.classList.remove('show');
+          });
+          res.appendChild(div);
+        });
+        res.classList.add('show');
+      } catch {}
+    }, 300);
+  });
+  document.addEventListener('click', e => {
+    if (!$('cf-lookup').contains(e.target) && !$('cf-lookup-results').contains(e.target))
+      $('cf-lookup-results').classList.remove('show');
+  });
+
+  // item rows
+  function addItemRow(modelo, tamanho, quantidade) {
+    const wrap = $('cf-items');
+    const row  = document.createElement('div');
+    row.className = 'item-row';
+
+    const selModelo = document.createElement('select');
+    camModelos.forEach(m => {
+      const o = document.createElement('option'); o.value = m.id;
+      o.textContent = `${m.nome} (${fmtMoney(m.preco)})`;
+      if (m.id === modelo) o.selected = true;
+      selModelo.appendChild(o);
+    });
+
+    const selTam = document.createElement('select');
+    camTamanhos.forEach(t => {
+      const o = document.createElement('option'); o.value = t; o.textContent = t;
+      if (t === tamanho) o.selected = true;
+      selTam.appendChild(o);
+    });
+
+    const inpQty = document.createElement('input');
+    inpQty.type = 'number'; inpQty.min = '1'; inpQty.max = '10';
+    inpQty.value = quantidade || 1; inpQty.placeholder = 'Qtd';
+
+    const btnRm = document.createElement('button');
+    btnRm.type = 'button'; btnRm.className = 'btn-rm-item'; btnRm.textContent = '×';
+    btnRm.addEventListener('click', () => { row.remove(); updateTotal(); });
+
+    [selModelo, selTam, inpQty].forEach(el => el.addEventListener('change', updateTotal));
+    inpQty.addEventListener('input', updateTotal);
+
+    row.append(selModelo, selTam, inpQty, btnRm);
+    wrap.appendChild(row);
+    updateTotal();
+  }
+
+  $('cf-add-item').addEventListener('click', () => addItemRow());
+
+  function updateTotal() {
+    const rows = $('cf-items').querySelectorAll('.item-row');
+    let total = 0;
+    rows.forEach(row => {
+      const selModelo = row.querySelector('select:first-child');
+      const inpQty    = row.querySelector('input[type=number]');
+      const m = camModelos.find(c => c.id === selModelo.value);
+      const qty = parseInt(inpQty.value) || 0;
+      if (m && qty >= 1 && qty <= 10) total += m.preco * qty;
+    });
+    $('cf-total').textContent = fmtMoney(total);
+  }
+
+  function collectItems() {
+    const rows = $('cf-items').querySelectorAll('.item-row');
+    const itens = [];
+    rows.forEach(row => {
+      const sels = row.querySelectorAll('select');
+      const inpQty = row.querySelector('input[type=number]');
+      itens.push({ modelo: sels[0].value, tamanho: sels[1].value, quantidade: parseInt(inpQty.value) || 1 });
+    });
+    return itens;
+  }
+
+  function openCamForm(row) {
+    camEditingId = row ? row.id : null;
+    camSelectedInscricaoId = row ? (row.inscricao_id || null) : null;
+    $('cam-form-title').textContent = row ? 'Editar pedido' : 'Novo pedido';
+    $('cam-form-err').textContent = '';
+    $('cf-lookup').value   = '';
+    $('cf-lookup-results').classList.remove('show');
+    $('cf-nome').value     = row ? (row.nome || '') : '';
+    $('cf-telefone').value = row ? formatPhone(row.telefone || '') : '';
+    $('cf-igreja').value   = row ? (row.igreja || '') : '';
+    $('cf-forma').value    = row ? (row.forma_pagamento || 'Pix') : 'Pix';
+    $('cf-status').value   = row ? (row.status || 'pendente') : 'pendente';
+    $('cf-obs').value      = row ? (row.observacoes || '') : '';
+    $('cf-items').innerHTML = '';
+    if (row && row.itens && row.itens.length) {
+      row.itens.forEach(i => addItemRow(i.modelo, i.tamanho, i.quantidade));
+    } else {
+      addItemRow();
+    }
+    $('cam-form-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('cf-nome').focus();
+  }
+  function closeCamForm() {
+    $('cam-form-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  $('cam-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('cam-form-submit');
+    btn.disabled = true; btn.textContent = 'Salvando…';
+    $('cam-form-err').textContent = '';
+    const payload = {
+      nome:          $('cf-nome').value.trim(),
+      telefone:      $('cf-telefone').value.trim(),
+      igreja:        $('cf-igreja').value.trim() || null,
+      inscricao_id:  camSelectedInscricaoId || null,
+      forma_pagamento: $('cf-forma').value,
+      status:        $('cf-status').value,
+      observacoes:   $('cf-obs').value.trim() || null,
+      itens:         collectItems(),
+    };
+    try {
+      const url    = camEditingId ? `/api/admin/pedidos/${camEditingId}` : '/api/admin/pedidos';
+      const method = camEditingId ? 'PUT' : 'POST';
+      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const json = await r.json();
+      if (!r.ok) {
+        $('cam-form-err').textContent = json.error || 'Erro ao salvar.';
+        btn.disabled = false; btn.textContent = 'Salvar';
+        return;
+      }
+      closeCamForm();
+      loadPedidos();
+    } catch {
+      $('cam-form-err').textContent = 'Erro de conexão.';
+      btn.disabled = false; btn.textContent = 'Salvar';
+    }
+  });
+
+  // ════════════════════════════════════════════════════════════════════════════
+  // CONFIRM DELETE
+  // ════════════════════════════════════════════════════════════════════════════
+  let confirmCallback = null;
+  function confirmDelete(title, msg, cb) {
+    confirmCallback = cb;
+    $('confirm-title').textContent = title;
+    $('confirm-msg').textContent   = msg;
+    $('confirm-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('confirm-cancel').focus();
+  }
+  function closeConfirm() {
+    confirmCallback = null;
+    $('confirm-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  $('confirm-cancel').addEventListener('click', closeConfirm);
+  $('confirm-ok').addEventListener('click', async () => {
+    if (!confirmCallback) return;
+    const btn = $('confirm-ok');
+    btn.disabled = true; btn.textContent = 'Excluindo…';
+    await confirmCallback();
+    btn.disabled = false; btn.textContent = 'Excluir';
+    closeConfirm();
+  });
+
+  // ════════════════════════════════════════════════════════════════════════════
+  // INIT
+  // ════════════════════════════════════════════════════════════════════════════
+  async function init() {
+    insLoadingRow();
+    try {
+      const r = await fetch('/api/admin/inscricoes');
+      if (r.status === 401) { showLogin(); return; }
+      const data = await r.json();
+      showApp();
+      if (data.stats) renderInsStats(data.stats);
+      renderInsTable(data.rows || []);
+      renderInsPag(data.page, data.pages, data.total_filtered);
+    } catch {
+      showLogin();
+    }
   }
 
   init();
