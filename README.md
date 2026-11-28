@@ -8,7 +8,7 @@ Landing page + formulário de inscrição do Movimento 024 (Igreja Metodista Liv
 docker compose up -d --build
 ```
 
-- App: http://localhost:3000
+- App: http://localhost:3024
 - Postgres: `localhost:5432` (usuário/senha/banco: `mov024`)
 
 Ver inscrições:

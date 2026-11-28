@@ -23,7 +23,7 @@ services:
       DATABASE_URL: postgres://mov024:mov024@db:5432/mov024
       PORT: 3000
     ports:
-      - "3000:3000"
+      - "3024:3000"
     depends_on:
       db:
         condition: service_healthy
