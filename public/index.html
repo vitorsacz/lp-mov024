@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrição Movimento 024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: jovem, direto, energia de culto/evento — mas formulário calmo e fácil
+IDEA: um ingresso/pulseira de evento: faixa preta com o "024" gigante, formulário como o canhoto
+PICTURE: o próprio formulário, numa coluna, sob um topo preto com o 024 em vermelho
+COLOUR and TYPE: preto #0b0b0b dominante, branco, vermelho #e10600 como acento; Anton nos títulos + Inter
+LAYOUT: topo preto full-width, cartão branco em uma coluna (max 560px), botão vermelho largo
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#0b0b0b);--card:light-dark(#ffffff,#151515);--ink:light-dark(#0b0b0b,#f5f5f5);--mute:light-dark(#5b5b5b,#a8a8a8);--line:light-dark(#dcdcdc,#2c2c2c);--red:#e10600;--red2:#b30500}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.hero{background:#0b0b0b;color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 96px;position:relative;overflow:hidden}
+.hero .big{position:absolute;right:-2vw;bottom:-40px;font:clamp(160px,30vw,320px)/0.8 Anton,Impact,sans-serif;color:var(--red);opacity:.9;letter-spacing:-2px;pointer-events:none}
+.hero .wrap{max-width:560px;margin:0 auto;position:relative}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:4px}
+h1{font:clamp(36px,7vw,52px)/1.05 Anton,Impact,sans-serif;margin:14px 0 10px;text-wrap:balance;letter-spacing:.5px}
+.hero p{margin:0;color:#cfcfcf;max-width:42ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#fff}
+.meta b{color:var(--red)}
+main{max-width:560px;margin:-64px auto 40px;padding:0 16px;position:relative}
+.card{background:var(--card);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 40px rgba(0,0,0,.18);border-top:6px solid var(--red)}
+h2{font:22px/1.2 Anton,Impact,sans-serif;letter-spacing:.4px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 20px}
+.sec{font-weight:700;font-size:13px;color:var(--red);margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.f{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+label .req{color:var(--red)}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;outline:none;transition:border-color .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,6,0,.18)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.err{font-size:13px;color:var(--red);margin-top:4px;display:none}
+.f.bad input,.f.bad select{border-color:var(--red)}
+.f.bad .err{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips input{width:auto;min-height:0;accent-color:var(--red)}
+.chips label:has(input:checked){border-color:var(--red);background:rgba(225,6,0,.08)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.check input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--red);flex:none}
+button{width:100%;margin-top:8px;background:var(--red);color:#fff;border:0;border-radius:10px;font:700 17px Inter,sans-serif;min-height:54px;cursor:pointer;transition:background .15s,transform .1s}
+button:hover{background:var(--red2)}button:active{transform:scale(.99)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ok{display:none;text-align:center;padding:20px 0}
+.ok .n{font:64px/1 Anton,Impact,sans-serif;color:var(--red)}
+.ok h2{font-size:28px;margin:10px 0}
+.ok pre{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;overflow-x:auto}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.ghost:hover{background:var(--bg)}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:16px 0 0}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:0 16px 32px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="big" aria-hidden="true">024</div>
+  <div class="wrap">
+    <span class="tag">Movimento 024</span>
+    <h1>Inscrição para o evento</h1>
+    <p>Preencha seus dados para garantir sua vaga. Leva menos de 1 minuto.</p>
+    <div class="meta"><span><b>Data</b> a definir</span><span><b>Local</b> a definir</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <form id="form" novalidate>
+      <h2>Seus dados</h2>
+      <p class="sub">Campos com <span style="color:var(--red)">*</span> são obrigatórios.</p>
+
+      <div class="sec">Quem é você</div>
+      <div class="f"><label for="nome">Nome completo <span class="req">*</span></label>
+        <input id="nome" name="nome" autocomplete="name" placeholder="Ex.: Ana Souza" required>
+        <div class="err">Informe seu nome completo.</div></div>
+      <div class="row">
+        <div class="f"><label for="email">E-mail <span class="req">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+          <div class="err">E-mail inválido.</div></div>
+        <div class="f"><label for="tel">WhatsApp <span class="req">*</span></label>
+          <input id="tel" name="telefone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" required>
+          <div class="err">Telefone inválido.</div></div>
+      </div>
+      <div class="row">
+        <div class="f"><label for="nasc">Data de nascimento</label>
+          <input id="nasc" name="nascimento" type="date"></div>
+        <div class="f"><label for="cidade">Cidade / UF</label>
+          <input id="cidade" name="cidade" placeholder="Mairiporã / SP"></div>
+      </div>
+
+      <div class="sec">Sua igreja</div>
+      <div class="f"><label>Você é da Igreja Metodista Livre? <span class="req">*</span></label>
+        <div class="chips" id="membro">
+          <label><input type="radio" name="metodista" value="sim" checked> Sim</label>
+          <label><input type="radio" name="metodista" value="nao"> Não, sou de outra igreja</label>
+          <label><input type="radio" name="metodista" value="sem"> Não frequento igreja</label>
+        </div></div>
+      <div class="f" id="f-local"><label for="igreja">Qual igreja local? <span class="req">*</span></label>
+        <select id="igreja" name="igreja">
+          <option value="">Selecione…</option>
+          <option>IMEL Mairiporã</option>
+          <option>IML São Paulo (exemplo)</option>
+          <option>IML Nordeste (exemplo)</option>
+          <option value="outra">Outra Metodista Livre</option>
+        </select>
+        <div class="err">Selecione sua igreja.</div></div>
+      <div class="f" id="f-outra" hidden><label for="outra">Nome da igreja</label>
+        <input id="outra" name="igreja_outra" placeholder="Nome e cidade da igreja"></div>
+      <div class="f"><label for="lider">Pastor(a) ou líder responsável</label>
+        <input id="lider" name="lider" placeholder="Opcional"></div>
+
+      <div class="sec">Participação</div>
+      <div class="f"><label>Como você vai participar?</label>
+        <div class="chips">
+          <label><input type="radio" name="tipo" value="participante" checked> Participante</label>
+          <label><input type="radio" name="tipo" value="voluntario"> Quero servir como voluntário</label>
+        </div></div>
+      <div class="f"><label for="origem">Como ficou sabendo?</label>
+        <select id="origem" name="origem">
+          <option value="">Selecione…</option>
+          <option>Instagram</option><option>YouTube</option><option>Na minha igreja</option><option>Amigo(a)</option><option>Outro</option>
+        </select></div>
+      <div class="f"><label for="obs">Observações</label>
+        <textarea id="obs" name="observacoes" placeholder="Restrição alimentar, acessibilidade, dúvidas…"></textarea></div>
+
+      <div class="f" id="f-lgpd"><label class="check"><input type="checkbox" id="lgpd" name="consentimento">
+        <span>Autorizo o Movimento 024 a usar meus dados para comunicação sobre este evento, conforme a LGPD. <span class="req">*</span></span></label>
+        <div class="err">É preciso aceitar para continuar.</div></div>
+
+      <button type="submit">Confirmar inscrição</button>
+      <p class="err" id="srv" style="text-align:center"></p>
+    </form>
+
+    <div class="ok" id="ok">
+      <div class="n">024</div>
+      <h2>Inscrição confirmada!</h2>
+      <p class="sub">Vamos te chamar no WhatsApp com os detalhes. Guarde seu número:</p>
+      <pre id="json"></pre>
+      <button class="ghost" id="again" type="button">Fazer outra inscrição</button>
+    </div>
+  </div>
+</main>
+<footer>Movimento 024 · Igreja Metodista Livre · Desenvolvido por vitorsantos.dev.br</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const form=$('form'),tel=$('tel'),igreja=$('igreja');
+tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'').slice(0,11);
+  tel.value=d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d;});
+const sync=()=>{const m=form.metodista.value;$('f-local').hidden=m!=='sim';$('f-outra').hidden=!(m==='nao'||igreja.value==='outra');};
+form.addEventListener('change',sync);sync();
+const bad=(el,c)=>el.closest('.f').classList.toggle('bad',c);
+form.addEventListener('submit',e=>{e.preventDefault();
+  const n=$('nome').value.trim(),em=$('email').value.trim(),t=tel.value.replace(/\D/g,'');
+  const chk=[[$('nome'),n.split(/\s+/).length<2],[$('email'),!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)],[tel,t.length<10],
+    [igreja,form.metodista.value==='sim'&&!igreja.value],[$('lgpd'),!$('lgpd').checked]];
+  chk.forEach(([el,c])=>bad(el,c));
+  const first=chk.find(x=>x[1]);if(first){first[0].focus();return;}
+  const data=Object.fromEntries(new FormData(form));data.telefone=t;data.consentimento=true;data.created_at=new Date().toISOString();
+  const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
+  fetch('/api/inscricoes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   .then(r=>r.json().then(j=>({r,j}))).then(({r,j})=>{
+     if(!r.ok||!j.ok)throw new Error(j.error||'Erro ao enviar.');
+     $('json').textContent='Inscrição nº '+j.id;form.style.display='none';$('ok').style.display='block';
+     window.scrollTo({top:0,behavior:'smooth'});})
+   .catch(err=>{$('srv').textContent=err.message;$('srv').style.display='block';})
+   .finally(()=>{btn.disabled=false;btn.textContent='Confirmar inscrição';});});
+$('again').addEventListener('click',()=>{form.reset();sync();form.style.display='';$('ok').style.display='none';});
+}
+</script>
+</body>
+</html>
