@@ -39,3 +39,9 @@ docker compose up -d db
 cp .env.example .env
 npm install && npm run dev
 ```
+
+## Produção (Neon + Vercel)
+
+- Banco: Neon, projeto `lp-mov024` (região São Paulo, `aws-sa-east-1`), tabela `inscricoes` já criada.
+- Deploy: Vercel, projeto `lp-mov024`, com deploy automático a cada push na `main`.
+- Variável na Vercel: `DATABASE_URL` (string de conexão do Neon, com pooler).
