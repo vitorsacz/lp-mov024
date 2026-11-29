@@ -261,3 +261,8 @@ ul,ol{list-style:none}
 /* ---------- modo telão (?telao=1) ---------- */
 .telao .nav{display:none}
 .telao .hero .ctas{display:none}
+
+/* campos obrigatórios */
+.req{color:var(--red);font-weight:700;margin-inline-start:2px}
+.opt{font-weight:400;opacity:.6}
+.req-note{margin-top:14px;font-size:13px;opacity:.75}

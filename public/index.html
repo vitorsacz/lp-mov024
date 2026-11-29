@@ -180,17 +180,17 @@
     <form class="form" id="form" novalidate
           data-whatsapp="https://chat.whatsapp.com/HFRFysecb6K9mWWTFN8skA?mode=gi_t">
       <div class="grid">
-        <label class="f f-2"><span>Nome</span><input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
-        <label class="f"><span>E-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com" required></label>
-        <label class="f"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required></label>
-        <label class="f"><span>Idade</span><input name="idade" type="number" inputmode="numeric" min="10" max="99" placeholder="Ex.: 22" required></label>
-        <label class="f"><span>Igreja</span><input name="igreja" placeholder="Ex.: IMEL Areia Branca" required></label>
-        <label class="f"><span>Cidade / UF</span><input name="cidade" autocomplete="address-level2" placeholder="Ex.: Petrolina · PE" required></label>
-        <label class="f f-2"><span>Profissão / vocação</span><input name="vocacao" placeholder="O que você faz ou sabe fazer? Ex.: estudante, enfermeira, designer" required></label>
+        <label class="f f-2"><span>Nome <b class="req" aria-hidden="true">*</b></span><input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
+        <label class="f"><span>E-mail <small class="opt">(opcional)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com (opcional)"></label>
+        <label class="f"><span>WhatsApp <b class="req" aria-hidden="true">*</b></span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required></label>
+        <label class="f"><span>Idade <b class="req" aria-hidden="true">*</b></span><input name="idade" type="number" inputmode="numeric" min="10" max="99" placeholder="Ex.: 22" required></label>
+        <label class="f"><span>Igreja <b class="req" aria-hidden="true">*</b></span><input name="igreja" placeholder="Ex.: IMEL Areia Branca" required></label>
+        <label class="f"><span>Cidade / UF <b class="req" aria-hidden="true">*</b></span><input name="cidade" autocomplete="address-level2" placeholder="Ex.: Petrolina · PE" required></label>
+        <label class="f f-2"><span>Profissão / vocação <b class="req" aria-hidden="true">*</b></span><input name="vocacao" placeholder="O que você faz ou sabe fazer? Ex.: estudante, enfermeira, designer" required></label>
       </div>
 
       <fieldset class="areas">
-        <legend>Onde você quer servir? <small>Pode marcar mais de uma</small></legend>
+        <legend>Onde você quer servir? <b class="req" aria-hidden="true">*</b> <small>Pode marcar mais de uma</small></legend>
         <div class="chips">
           <label class="chip"><input type="checkbox" name="areas" value="Louvor"><span>Louvor</span></label>
           <label class="chip"><input type="checkbox" name="areas" value="Mídia e comunicação"><span>Mídia e comunicação</span></label>
@@ -203,12 +203,13 @@
         </div>
       </fieldset>
 
-      <label class="consent"><input type="checkbox" name="consentimento" value="Sim" required><span>Autorizo o Movimento 024 a entrar em contato comigo pelo WhatsApp.</span></label>
+      <label class="consent"><input type="checkbox" name="consentimento" value="Sim" required><span><b class="req" aria-hidden="true">*</b> Autorizo o Movimento 024 a entrar em contato comigo pelo WhatsApp.</span></label>
 
       <!-- anti-spam: campo invisível -->
       <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <input type="hidden" name="origem">
 
+      <p class="req-note"><b class="req" aria-hidden="true">*</b> Campos obrigatórios</p>
       <p class="form-error" role="alert" hidden></p>
       <button class="btn btn-red btn-lg" type="submit">Quero servir <span class="arr" aria-hidden="true">→</span></button>
     </form>

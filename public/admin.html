@@ -221,6 +221,8 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
   .form-grid .span-2{grid-column:auto}
   .item-row{grid-template-columns:1fr 90px 70px 36px}
 }
+  .req{color:var(--red);font-weight:700}
+  .opt{font-weight:400;opacity:.6;text-transform:none;letter-spacing:0}
 </style>
 </head>
 <body>
@@ -414,31 +416,31 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
     <form id="ins-form" autocomplete="off">
       <div class="form-grid">
         <div class="field span-2">
-          <label for="if-nome">Nome completo</label>
+          <label for="if-nome">Nome completo <b class="req" aria-hidden="true">*</b></label>
           <input id="if-nome" type="text" required placeholder="Nome completo">
         </div>
         <div class="field">
-          <label for="if-email">E-mail</label>
-          <input id="if-email" type="email" required placeholder="email@exemplo.com">
+          <label for="if-email">E-mail <small class="opt">(opcional)</small></label>
+          <input id="if-email" type="email" placeholder="email@exemplo.com (opcional)">
         </div>
         <div class="field">
-          <label for="if-telefone">WhatsApp</label>
+          <label for="if-telefone">WhatsApp <b class="req" aria-hidden="true">*</b></label>
           <input id="if-telefone" type="tel" required placeholder="(99) 99999-9999">
         </div>
         <div class="field">
-          <label for="if-igreja">Igreja</label>
+          <label for="if-igreja">Igreja <b class="req" aria-hidden="true">*</b></label>
           <input id="if-igreja" type="text" required placeholder="Nome da igreja">
         </div>
         <div class="field">
-          <label for="if-idade">Idade</label>
+          <label for="if-idade">Idade <b class="req" aria-hidden="true">*</b></label>
           <input id="if-idade" type="number" required min="10" max="99" placeholder="ex.: 25">
         </div>
         <div class="field">
-          <label for="if-cidade">Cidade</label>
+          <label for="if-cidade">Cidade <b class="req" aria-hidden="true">*</b></label>
           <input id="if-cidade" type="text" required placeholder="Cidade">
         </div>
         <div class="field">
-          <label for="if-vocacao">Vocação / profissão</label>
+          <label for="if-vocacao">Vocação / profissão <b class="req" aria-hidden="true">*</b></label>
           <input id="if-vocacao" type="text" required placeholder="O que você faz?">
         </div>
         <div class="field span-2">
@@ -493,11 +495,11 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
           <div class="lookup-results" id="cf-lookup-results"></div>
         </div>
         <div class="field">
-          <label for="cf-nome">Nome</label>
+          <label for="cf-nome">Nome <b class="req" aria-hidden="true">*</b></label>
           <input id="cf-nome" type="text" required placeholder="Nome do comprador">
         </div>
         <div class="field">
-          <label for="cf-telefone">Telefone</label>
+          <label for="cf-telefone">Telefone <b class="req" aria-hidden="true">*</b></label>
           <input id="cf-telefone" type="tel" required placeholder="(99) 99999-9999">
         </div>
         <div class="field">
@@ -526,7 +528,7 @@ tbody td{padding:10px 13px;font-size:13px;max-width:180px;overflow:hidden;text-o
           <textarea id="cf-obs" placeholder="Observações opcionais…"></textarea>
         </div>
         <div class="field span-2">
-          <label>Itens</label>
+          <label>Itens <b class="req" aria-hidden="true">*</b></label>
           <div class="item-rows" id="cf-items"></div>
           <button class="btn-add-item" type="button" id="cf-add-item">+ Adicionar item</button>
           <div class="total-row">Total: <span id="cf-total">R$ 0,00</span></div>

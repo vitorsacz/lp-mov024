@@ -115,6 +115,10 @@
       i.classList.toggle("bad", !ok);
       if (!ok) problems.push(i);
     });
+    const em = form.email;
+    const emOk = !em.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+    em.classList.toggle("bad", !emOk);
+    if (!emOk) problems.push(em);
     const areas = $(".areas", form);
     const hasArea = $$("input[name=areas]:checked", form).length > 0;
     areas.classList.toggle("bad", !hasArea);
@@ -168,7 +172,7 @@
       const json = await r.json();
       if (!r.ok) {
         const msg = r.status === 409
-          ? "Este e-mail já está inscrito."
+          ? "Este e-mail já está inscrito. Deixe em branco ou use outro."
           : json.error || "Não conseguimos enviar agora. Tente de novo.";
         err.textContent = msg;
         err.hidden = false;

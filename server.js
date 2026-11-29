@@ -36,9 +36,11 @@ function validateInscricao(b) {
   const idade    = clean(b.idade);
   const cidade   = clean(b.cidade);
   const vocacao  = clean(b.vocacao);
-  if (!nome || !email || !telefone)
-    return { error: 'Nome, e-mail e telefone são obrigatórios.' };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  if (!nome || !telefone)
+    return { error: 'Nome e WhatsApp são obrigatórios.' };
+  if (telefone.length < 10)
+    return { error: 'WhatsApp inválido.' };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return { error: 'E-mail inválido.' };
   if (!igreja || !idade || !cidade || !vocacao)
     return { error: 'Igreja, idade, cidade e vocação são obrigatórios.' };
